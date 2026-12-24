@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1242px;height:1656px;overflow:hidden;font-family:"Inter Display","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--ground);position:relative}
+h1{font-weight:800;font-size:var(--size,142px);line-height:1.12;letter-spacing:-.025em;white-space:pre-line}
+:lang(zh) h1{font-weight:900;letter-spacing:-.01em;line-height:1.18}
+p{font-size:41px;line-height:1.42;margin-top:30px;font-weight:500;max-width:1010px;opacity:.86}
+.copy{position:absolute;left:84px;right:84px;top:92px}
+.bottom .copy{top:auto;bottom:84px}
+.phone{position:absolute;width:var(--w,900px);left:50%;margin-left:calc(var(--w,900px)/-2 + var(--dx,0px));top:var(--top,600px);border-radius:118px;border:15px solid #15121a;background:#15121a;overflow:hidden}
+.bottom .phone{top:auto;bottom:var(--up,560px)}
+.phone img{display:block;width:100%;border-radius:104px}
+.phone i{position:absolute;left:50%;top:1.6%;width:31%;height:4.1%;margin-left:-15.5%;background:#000;border-radius:99px}
+svg.claw{position:absolute;shape-rendering:crispEdges}
+.grid{position:absolute;left:60px;right:60px;top:450px;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 30px;align-content:start}
+.grid div{height:510px;border-radius:44px;background-size:118% auto;background-position:50% 97%}
+.grid b{display:block;font-size:36px;font-weight:700;text-align:center;margin-top:16px}
+</style>
+<body><script>
+const q=new URLSearchParams(location.search),lang=q.get('lang'),name=q.get('name'),zh=lang==='zh';
+document.documentElement.lang=lang;
+const t=(a,b)=>zh?a:b,shot=n=>`../../build/shots/${lang}-${n}.png`;
+const claw=(css)=>{const b='#DF6A57',s='#AC453E',l='#FFB28C',e='#30232C';
+ const r=[[10,7,7,9,b],[11,16,5,2,s],[9,18,9,2,b],[5,9,5,2,s],[17,9,5,2,s],[2,3,5,6,b],[1,1,2,4,l],[6,1,2,3,b],[20,3,5,6,b],[19,1,2,3,b],[24,1,2,4,l],[10,3,1,4,l],[17,3,1,4,l],[11,8,2,2,e],[15,8,2,2,e],[12,12,3,1,l],[12,15,3,1,l],[7,12,3,1,b],[17,12,3,1,b],[7,15,3,1,b],[17,15,3,1,b]];
+ return `<svg class=claw viewBox="0 0 26 20" style="${css}">${r.map(([x,y,w,h,c])=>`<rect x=${x} y=${y} width=${w} height=${h} fill="${c}"/>`).join('')}</svg>`};
+const phone=n=>`<div class=phone><img src="${shot(n)}"><i></i></div>`;
+const P={
+ cover:{ink:'#2B1A1E',ground:'#FFB28C',v:'--w:890px;--top:640px;--size:'+t('168px','146px'),
+  h:t('把 OpenClaw\n装进口袋','OpenClaw,\nin your pocket'),p:t('原生 iOS 客户端，连的是你自己的 Gateway','A native iOS client for your own Gateway'),
+  x:phone('chat')+claw('width:300px;right:64px;top:453px')},
+ live:{cls:'bottom',ink:'#F3EEE9',ground:'#30232C',v:'--w:900px;--up:560px;--size:'+t('138px','132px'),
+  h:t('它在做什么\n一步步看得见','Watch it work,\nstep by step'),p:t('思考、读文件、跑命令、改代码，都会边做边显示','Thinking, commands and edits, as they happen'),x:phone('live')},
+ drawer:{ink:'#1C2740',ground:'#BFD2F8',v:'--w:900px;--top:560px;--size:'+t('138px','132px'),
+  h:t('几件事同时跑\n一眼看清进度','Busy agents,\none glance'),p:t('进行中、未读、已完成都有标记，按 Agent 和分组归好','Running, unread and done, by agent and group'),x:phone('drawer')},
+ channels:{cls:'bottom',ink:'#2B1A1E',ground:'#F4D9A8',v:'--w:900px;--up:520px;--size:'+t('138px','132px'),
+  h:t('两条线路\n自动走快的那条','Two routes,\nalways the faster'),p:t('连接前先测延迟，断线自动换另一条','Measures latency first, fails over by itself'),x:phone('channels')},
+ usage:{cls:'bottom',ink:'#12332B',ground:'#A9DCC6',v:'--w:900px;--up:540px;--size:'+t('138px','132px'),
+  h:t('额度还剩多少\n打开就知道','Know what is left\nbefore you start'),p:t('API 余额、订阅窗口和各模型用量放在一起','Balances, subscription windows, usage by model'),x:phone('usage')},
+ themes:{ink:'#2B1A1E',ground:'#FBF6EF',v:'--size:'+t('138px','132px'),
+  h:t('六种皮肤\n挑一个顺眼的','Six looks,\npick yours'),p:'',
+  x:`<div class=grid>${[['trip','晨雾','Mist'],['paper','纸页','Paper'],['bamboo','竹青','Celadon'],['noir','暗夜终端','Noir'],['sakura','樱花','Sakura'],['amber','琥珀','Amber']].map(([n,a,b])=>`<section><div style="background-image:url(${shot(n)})"></div><b>${t(a,b)}</b></section>`).join('')}</div>`},
+}[name];
+document.body.className=P.cls||'';document.body.style.cssText=`--ink:${P.ink};--ground:${P.ground};${P.v}`;
+document.body.innerHTML=`${P.x}<div class=copy><h1>${P.h}</h1>${P.p?`<p>${P.p}</p>`:''}</div>`;
+</script>

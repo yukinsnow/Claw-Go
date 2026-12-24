@@ -1,0 +1,89 @@
+<p align="center"><img src="app/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon.png" width="112" alt="Claw-Go"></p>
+<h1 align="center">Claw-Go</h1>
+<p align="center">A native iOS client for your own <a href="https://github.com/openclaw/openclaw">OpenClaw</a> Gateway.</p>
+<p align="center"><a href="README.md">中文</a> · English</p>
+
+> Forked from [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (DSH Go 1.9.0, AGPL-3.0). The interface grew out of DSH Go; Claw-Go drops the DSH engine and talks only to OpenClaw. This is a community project, not an official OpenClaw or DSH Go app.
+
+<p>
+<img src="docs/images/en-1-cover.png" width="32%" alt="OpenClaw, in your pocket">
+<img src="docs/images/en-2-live.png" width="32%" alt="Watch it work, step by step">
+<img src="docs/images/en-3-drawer.png" width="32%" alt="Busy agents, one glance">
+</p>
+<p>
+<img src="docs/images/en-4-channels.png" width="32%" alt="Two routes, always the faster">
+<img src="docs/images/en-5-themes.png" width="32%" alt="Six looks, pick yours">
+<img src="docs/images/en-6-usage.png" width="32%" alt="Know what is left before you start">
+</p>
+
+## Features
+
+- **Watch it work**: thinking, tool calls and code edits appear live. Queue a message, steer the run or interrupt it.
+- **Several routes, fastest first**: give one Gateway several addresses. Claw-Go measures them together before connecting, uses the fastest and moves to the next if one fails.
+- **Many conversations**: sorted by agent and group, with running, unread and done marked. Reopening the app returns to the last one.
+- **Multiple hosts and SSH**: save several Gateways, or reach one that only listens locally through an SSH tunnel.
+- **Live Activity**: running tasks on the Lock Screen and in the Dynamic Island (iOS 16.2 or later).
+- **Images and files**: send images, videos and files. What you receive is cached on the device to preview, save or clear.
+- **Readable offline**: recent conversations are kept encrypted on the device.
+- **Quota and usage**: usage by model. API balances and subscription windows need a matching usage plugin on the Gateway.
+- **Looks**: the default style plus five themes, dark mode, and an interface in English and Chinese.
+
+## Install
+
+You need iOS 15 or later and an OpenClaw Gateway you can reach.
+
+Claw-Go is not on the App Store. The built IPA is unsigned; sign it with your own certificate. Keep `PlugIns/ClawLive.appex` and sign it too, or the Live Activity will not work.
+
+### Connect to a Gateway
+
+1. Open the app and tap **Connect OpenClaw**.
+2. Enter the Gateway address and token. Remote addresses must use `wss://`; `ws://` is only for this device or an SSH tunnel.
+3. On the first connection, approve the device in OpenClaw, then connect again.
+
+To add a backup route, open **Access channels** in the connection settings. Only add addresses you trust that reach the same Gateway: connecting sends this device's credentials to the chosen channel.
+
+## Build it yourself
+
+You need macOS, Xcode 26 or later, and Flutter 3.47.9.
+
+```bash
+git clone https://github.com/yukinsnow/Claw-Go.git
+cd Claw-Go
+tooling/build-ipa.sh          # writes build/Claw-Go-<version>-unsigned.ipa
+```
+
+To run it on your own phone, open `app/ios/Runner.xcworkspace` in Xcode, choose your team for `Runner` and `ClawLive`, and change the bundle IDs to your own (the `ClawLive` ID must start with the `Runner` ID).
+
+No Gateway yet? Demo mode shows the interface with made-up data:
+
+```bash
+cd app && flutter run -t demo/main.dart
+```
+
+### Tests
+
+```bash
+cd app
+flutter analyze
+CLAW_TEST_FONT_DIR=/path/to/noto-cjk flutter test
+```
+
+The interface tests need Noto Sans CJK (the Light, Regular and Bold `.ttc` files).
+
+## Privacy
+
+- The app connects straight to the address you enter. There is no relay server and no analytics.
+- Tokens, SSH passwords and private keys are stored in the iOS keychain.
+- Latency checks only request `/healthz` and never send the token.
+- Web images in replies load from the site that hosts them. Previewing a Mermaid chart downloads its renderer from a public CDN.
+
+## Known limits
+
+- There is no push service. Once iOS suspends the app, notifications and the Live Activity may stop updating until you open it again.
+- iOS only.
+
+## License
+
+[AGPL-3.0](LICENSE). If you distribute a modified version, or offer one as a network service, you must publish its source under the same license.
+
+Claw-Go is based on [DSH Go](https://github.com/ccch1mneyyy/dsh-Go), copyright ccch1mneyyy and its contributors. The upstream whale characters and brand art are not covered by the AGPL and are not included here. For other third-party code, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

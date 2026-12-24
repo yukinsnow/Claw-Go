@@ -1,0 +1,10 @@
+.DS_Store
+.dart_tool/
+build/
+node_modules/
+*.ipa
+*.iml
+.idea/
+.vscode/
+app/.flutter-plugins*
+packages/*/pubspec.lock
