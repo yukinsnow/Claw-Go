@@ -109,29 +109,8 @@
   "botsGlyphAsk": "提问",
   "botsGlyphSubagent": "子代理",
   "botsGlyphWebSearch": "联网搜索",
-  "catalogCurrentChat": "当前对话",
   "catalogChatDetails": "对话详情",
-  "catalogArtifacts": "产出的文件",
-  "catalogFiles": "文件",
-  "catalogFilesSummary": "浏览与预览",
   "catalogExport": "导出对话日志",
-  "catalogPlanGoal": "计划与目标",
-  "catalogSkills": "技能",
-  "catalogAutomationSection": "自动化",
-  "catalogSchedules": "自动化任务",
-  "catalogModels": "模型",
-  "catalogPlugins": "插件",
-  "catalogSearch": "搜索对话",
-  "catalogNotifications": "通知",
-  "catalogNotificationsSummary": "完成与待确认提醒",
-  "catalogWorkspaces": "工作区",
-  "catalogRemoteSummary": "连接电脑或服务器",
-  "catalogAllFeatures": "全部功能",
-  "catalogOpenChatFirst": "先打开一个对话",
-  "catalogNoOpenChat": "还没打开对话",
-  "catalogOpenChat": "当前打开的对话",
-  "catalogOpenOrCreateChat": "先在聊天里打开或新建一个",
-  "catalogAllSettings": "全部设置",
   "chatChats": "对话列表",
   "chatViewChatDetails": "查看对话详情",
   "chatSending": "发送中",
@@ -143,11 +122,10 @@
       }
     }
   },
-  "chatOpenAttachmentFailed": "没能打开附件",
   "chatGoToSettings": "去设置",
-  "chatConnectToSend": "连接引擎后即可发送",
+  "chatConnectToSend": "连接 Gateway 后即可发送",
   "chatGeneratingSteerHint": "生成中 · 可直接插话",
-  "chatComposerHint": "给 DSH 发消息…",
+  "chatComposerHint": "给 Agent 发消息…",
   "chatStopGenerating": "停止生成",
   "chatFile": "文件",
   "chatFolder": "文件夹",
@@ -302,10 +280,8 @@
   "commonNewChat": "新对话",
   "commonSignIn": "登录",
   "commonRemoteHost": "远程主机",
-  "commonWeb": "网页版",
   "commonFollowSystem": "跟随系统",
   "commonCompleted": "已完成",
-  "commonStopped": "已停止",
   "commonCancelled": "已取消",
   "commonDeclined": "已拒绝",
   "commonStopping": "正在停止",
@@ -323,10 +299,7 @@
   },
   "featuresDeleteFailed": "没能删除",
   "fileImageName": "图片",
-  "harmonyReminderSet": "已设提醒",
-  "harmonyReminderRefused": "系统未接受提醒，未设置（可能达上限或本版未开通）。",
   "hubSettingsAppearance": "外观",
-  "hubSettingsEngineExtensions": "引擎与扩展",
   "hubSettingsAllFeatures": "全部功能",
   "iosPhotosDenied": "没有相册权限，未能保存",
   "mediaKindImage": "图像",
@@ -405,14 +378,14 @@
       }
     }
   },
-  "ocNotifications": "iOS 系统通知",
+  "ocNotifications": "系统通知",
   "ocNotificationDone": "任务已完成，点击查看会话。",
   "ocNotificationFailed": "任务失败或已停止，点击查看。",
   "ocNotificationAttention": "收到新提醒，需要你确认或回答。",
-  "ocNotificationLimit": "仅对设备实际收到的事件发通知。iOS 挂起或退出 App 后无法保证实时接收；未接入 APNs 远程推送。",
+  "ocNotificationLimit": "仅对设备实际收到的事件发通知。系统挂起或关闭 App 后无法保证实时接收；没有接入远程推送。",
   "ocNotificationPrivacy": "任务完成、失败及待确认提醒；锁屏不显示对话内容、主机地址或凭据。",
   "ocNotificationPermission": "打开系统通知设置",
-  "ocNotificationPermissionHint": "请在 iOS 设置中允许 Claw-Go 通知。横幅与声音仍受专注模式和系统设置控制。",
+  "ocNotificationPermissionHint": "请在系统设置中允许 Claw-Go 通知。横幅与声音仍受勿扰模式和系统设置控制。",
   "ocNotificationTest": "发送测试通知",
   "ocNotificationTestBody": "通知测试：Claw-Go 已可发送本地通知。",
   "ocPhotosVideos": "图片／视频",
@@ -441,32 +414,12 @@
   "ocWorkspaceDirectory": "新对话工作目录",
   "ocWorkspaceDirectoryHint": "填写 Gateway 上的绝对目录，不是手机路径。留空使用助手默认目录。保存后使用当前目录（不新建 worktree）；由 Gateway 校验权限，不移动已有对话。",
   "ocGroupRemoveBody": "仅移除分组，对话保留并移至未分组；不会删除目录或文件。",
-  "ocFeatureHubSubtitle": "OpenClaw 的对话与工具功能，都在这里",
   "ocFeatureScopeChanged": "连接或当前对话已变化，请返回后重新打开此页面。",
   "ocFeatureUnavailable": "Gateway 可能不支持此接口，或当前账号缺少权限。未执行修改。",
   "ocFeatureEmpty": "当前范围暂无数据",
-  "ocFeaturePreviewUnavailable": "此格式或大小暂不支持原生预览，请使用 Gateway 网页版。",
-  "ocFeatureDetailsSummary": "模型、状态、目录与用量",
-  "ocFeatureArtifactsSummary": "查看助手交付的产出文件",
-  "ocFeatureArtifactsNote": "仅列出助手交付的产出；点击可查看信息、加载字节型附件、预览支持的格式并通过系统分享。仅 URL 型下载请用 Gateway 网页版。",
-  "ocFeatureFilesNote": "只读展示当前对话涉及的文件，点击可预览；不是整台设备的文件管理器。",
-  "ocFeatureExportSummary": "以 JSON 分享近期显示记录",
   "ocFeatureExportNote": "导出 Gateway 返回的最近最多 150 条显示消息，不是完整会话或 ZIP 备份。可能包含私密对话与附件；确认需要后点击下方按钮打开系统分享。",
   "ocFeatureExportAction": "导出 JSON 并打开分享",
-  "ocFeatureProgressSummary": "查看当前进度卡与计划",
-  "ocFeatureSkillsSummary": "可用技能与缺少的依赖",
-  "ocFeatureCronSummary": "查看定时与周期任务",
-  "ocFeatureReadOnly": "当前为只读清单，不会安装、修改、运行或删除项目；管理操作请用 Gateway 网页版。自动化清单显示前 100 项。",
-  "ocFeaturePluginsSummary": "插件清单与状态",
-  "ocFeatureAgentsSummary": "Gateway 中已配置的助手",
-  "ocFeatureTools": "工具",
-  "ocFeatureSearchSummary": "按标题查找对话",
-  "ocFeatureWorkspaceSummary": "筛选分组与设置新对话目录",
-  "ocFeatureGatewayWeb": "Gateway 官方界面，可能需要登录",
-  "ocFeatureModelsSummary": "切换当前对话使用的模型",
-  "ocFeatureArtifactDownloadNote": "仅从当前 Gateway 加载最多 20 MB 的字节附件，不自动请求 URL 型或不支持的下载。图片与文本可预览，分享／保存需另点分享。",
   "ocFeatureLoadArtifact": "加载附件",
-  "ocFeatureShareArtifact": "分享／保存到文件",
   "ocApiQuota": "API 额度",
   "ocRunningChats": "进行中",
   "ocUntitledChat": "未命名会话",
@@ -600,7 +553,7 @@
   "ocUsageEmpty": "此时间范围没有模型用量记录。",
   "ocUsagePeriod": "统计日期（UTC）",
   "ocUsageFailed": "读取失败，请重试或检查 Gateway 权限 / 插件。",
-  "ocReceivedFileNote": "先下载附件，再预览、在 iOS 保存到“文件”的 Claw-Go 目录，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若 IPA 被命名为 ZIP，请手动改回 .ipa。",
+  "ocReceivedFileNote": "先下载附件，再预览、保存到本机，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若安装包被命名为 ZIP，请手动改回原来的扩展名。",
   "ocReceivedFileFailed": "附件下载、保存或分享失败：请重试、确认会话权限，或检查是否超过 100 MB。",
   "ocReceivedFileSave": "保存到文件 / 分享",
   "ocReceivedFileNativeSave": "保存到“文件”的 Claw-Go 目录",
@@ -679,9 +632,6 @@
       }
     }
   },
-  "phoneDecisionContinued": "你点了继续",
-  "phoneDecisionDone": "已执行",
-  "phoneDecisionTimeout": "超时",
   "phoneAccentMist": "雾蓝",
   "phoneAccentDaiqing": "黛青",
   "phoneAccentDusk": "暮紫",
@@ -689,25 +639,9 @@
   "phoneAccentAmber": "琥珀",
   "phoneAccentGraphite": "石墨",
   "phoneAccentCustom": "自定义",
-  "remoteDshMode": "实例管理",
-  "remoteManaged": "托管启动",
-  "remoteAttachOnly": "只连接",
-  "remoteManagedHelp": "自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。",
-  "remoteAttachOnlyHelp": "仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。",
-  "remoteDshPort": "远端 DSH 端口",
-  "remoteDshToken": "DSH 登录令牌",
-  "remoteDshTokenHelp": "填入既有实例启动链接中的 token，仅存于本机安全存储。",
-  "remoteAttachWorkingDirectoryHelp": "既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。",
-  "remoteSshCompression": "SSH 压缩",
-  "remoteSshCompressionHelp": "默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。",
-  "remoteRestartManaged": "重启托管 DSH",
-  "remoteRestartManagedWarning": "将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。",
-  "remoteErrSharedInstance": "远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。",
-  "remoteErrAttachSettings": "请填写有效的远端 DSH 端口和登录令牌",
-  "remoteDshAttached": "已连接既有 DSH",
   "remoteStepConnect": "连接服务器",
   "remoteStepVerifyHostKey": "验证主机指纹",
-  "remoteStepStartDsh": "启动 DSH",
+  "remoteStepStartDsh": "启动远端服务",
   "remoteStepTunnel": "建立隧道",
   "remoteConnecting": "正在连接",
   "remoteConnected": "已连接",
@@ -720,60 +654,6 @@
       }
     }
   },
-  "remoteBootstrapReusePort": "复用已在运行的 DSH（端口 {port}）",
-  "@remoteBootstrapReusePort": {
-    "placeholders": {
-      "port": {
-        "type": "int"
-      }
-    }
-  },
-  "remoteBootstrapStarting": "正在远端启动 DSH…",
-  "remoteErrCommandNotFound": "远端找不到「{command}」",
-  "@remoteErrCommandNotFound": {
-    "placeholders": {
-      "command": {
-        "type": "String"
-      }
-    }
-  },
-  "remoteErrDshMissing": "主机未安装 dsh，请安装后重试，或在启动命令填完整路径",
-  "remoteStartCommandExample": "启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web",
-  "remoteErrDshStartTimeout": "远端 DSH 启动超时",
-  "remoteErrDshExited": "远端 DSH 启动后立即退出",
-  "remoteErrDshStart": "没能在远端启动 DSH",
-  "remoteExitCode": "退出码 {code}",
-  "@remoteExitCode": {
-    "placeholders": {
-      "code": {
-        "type": "int"
-      }
-    }
-  },
-  "remoteErrNoShell": "主机上没有 sh，只支持 Linux 和 macOS",
-  "remoteErrFingerprintChanged": "主机指纹和上次不一致，已断开",
-  "remoteErrFingerprintUnconfirmed": "还没有确认主机指纹",
-  "remoteHostTrustCancelled": "已取消信任主机",
-  "remoteCheckingDsh": "检查远端的 DSH…",
-  "remoteErrDshPort": "远端 DSH 端口连不上",
-  "remoteDshReused": "复用了远端已在运行的 DSH",
-  "remoteDshStarted": "已在远端启动 DSH",
-  "remoteErrDshTokenRejected": "远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例",
-  "remoteErrDshSignIn": "没能登录远端 DSH",
-  "remoteErrDshTunnel": "没能通过隧道连接 DSH",
-  "remoteErrDshSignInExpired": "远端 DSH 登录已失效",
-  "remoteErrDshStopped": "远端 DSH 已停止运行",
-  "remoteErrSshDisconnected": "SSH 连接已断开",
-  "remoteErrSshUnresponsive": "SSH 连接没有响应",
-  "remoteRetryCount": "已重试 {count} 次",
-  "@remoteRetryCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "remoteErrSshNetworkChanged": "网络变化后 SSH 连接已断开",
   "remoteErrPasswordMissing": "还没有填写密码",
   "remoteErrAddressUnresponsive": "{host}:{port} 没有响应",
   "@remoteErrAddressUnresponsive": {
@@ -876,7 +756,7 @@
       }
     }
   },
-  "remoteDeleteHostBody": "将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。",
+  "remoteDeleteHostBody": "将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Gateway 和对话不受影响。",
   "remoteErrReadKey": "没能读取：{error}",
   "@remoteErrReadKey": {
     "placeholders": {
@@ -888,7 +768,7 @@
   "remoteErrPublicKeyFile": "这不是私钥文件，请选不带 .pub 的那个（例如 id_ed25519）",
   "remotePrivateKeyImported": "已导入私钥，原文件可以删掉了",
   "remoteEditHost": "编辑主机",
-  "remoteSshHostIntro": "连接你电脑或服务器上的 DSH",
+  "remoteSshHostIntro": "通过 SSH 连接你的电脑或服务器",
   "remoteHostBasicInfo": "基本信息",
   "remoteHostNameHint": "比如：电脑、家里的 Mac",
   "remoteHost": "主机",
@@ -902,10 +782,6 @@
   "remoteShow": "显示",
   "remoteImportKeyFile": "从文件导入",
   "remotePrivateKeyPassword": "私钥密码（可选）",
-  "remoteStartCommand": "启动命令",
-  "remoteStartCommandHelp": "用 nvm 安装的可以填完整路径",
-  "remoteWorkingDirectory": "工作目录（可选）",
-  "remoteWorkingDirectoryHelp": "新对话默认在这里，支持 ~/",
   "remoteHostFingerprint": "主机指纹",
   "remoteHostKeyNotConfirmed": "还没有确认",
   "remoteHostKeyFirstCheck": "首次连接时会请你核对指纹",
@@ -929,30 +805,8 @@
   "remoteWorkspaceRemoveAction": "移除工作区",
   "remoteWorkspaceAllChats": "全部对话",
   "remoteWorkspaceManage": "管理工作区",
-  "remoteHostKeyMismatchDetail": "确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：{saved}\n这次收到：{received}（{type}）",
-  "@remoteHostKeyMismatchDetail": {
-    "placeholders": {
-      "saved": {
-        "type": "String"
-      },
-      "received": {
-        "type": "String"
-      },
-      "type": {
-        "type": "String"
-      }
-    }
-  },
   "remoteHostKeyVerifyCommand": "在主机运行 {command} 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。",
   "@remoteHostKeyVerifyCommand": {
-    "placeholders": {
-      "command": {
-        "type": "String"
-      }
-    }
-  },
-  "remoteSshInstallCommand": "还没装 DSH？在主机上运行 {command}",
-  "@remoteSshInstallCommand": {
     "placeholders": {
       "command": {
         "type": "String"
@@ -994,7 +848,7 @@
       }
     }
   },
-  "remoteAboutAttribution": "Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 DeepSeek 官方产品。",
+  "remoteAboutAttribution": "Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 OpenClaw、DSH Go 或 DeepSeek 的官方产品。",
   "remoteAboutLinkFailed": "无法打开链接，请使用浏览器重试。",
   "returnKeySendsTitle": "换行键发送",
   "returnKeySendsHint": "关闭时，软键盘换行键插入换行；开启后直接发送。外接键盘 Shift+Enter 仍可换行。",
@@ -1027,15 +881,11 @@
   "shellSemanticsSeparator": "，",
   "speechReadAloud": "朗读",
   "speechCallTile": "语音通话",
-  "stateAppDisclaimer": "基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用",
   "statePrivateKeyTooLarge": "文件太大，不像是私钥",
   "stateChatSynchronizing": "正在同步对话",
   "stateCordisPending": "待确认",
   "statePlanPending": "计划待审",
   "stateQuestionPending": "待回答",
-  "stateTileDuotone": "扁平双色",
-  "stateTileGeometric": "极简几何",
-  "stateTileGlassy": "玻璃渐变",
   "stateUiNative": "原生",
   "stateAttachmentEmpty": "「{name}」是空文件",
   "@stateAttachmentEmpty": {
@@ -1071,26 +921,10 @@
     }
   },
   "stateUiWeb": "网页",
-  "appSlogan": "随时随刻，想go就Go！",
-  "systemActionsOpenedUi": "已打开界面",
-  "systemActionsResultUnknown": "结果未知",
-  "systemActionsNotSupported": "不支持",
-  "systemActionsNotRun": "没有执行",
-  "systemActionsResultOpened": "已打开界面，但无法确认后续是否办完。",
-  "systemActionsResultContinued": "你点了「继续」——仅表示你已确认，不代表其他应用里的步骤已完成。",
-  "systemActionsResultNotified": "通知已发出，不确定你有没有看到。",
-  "systemActionsResultReminder": "已交给系统提醒，到点由系统触发，不会唤醒引擎。",
-  "systemActionsResultClipboard": "文字已写入剪贴板。",
-  "systemActionsResultUnknownDetail": "调用可能已发出但结果未知。不会自动重试，请自行确认实际状态。",
-  "systemActionsResultUnsupported": "鸿蒙版不支持这个动作，没有执行。",
-  "systemActionsResultOffScreen": "DSH Go 不在屏幕上，没有执行。",
-  "systemActionsResultUnavailable": "系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。",
-  "systemActionsResultStopped": "已停止。",
-  "systemActionsResultTimeout": "等待超时，没有结果。",
-  "systemActionsResultNotRun": "没有执行。",
   "viewArtifactImageFailed": "无法显示这张图片",
   "webSwitchToWeb": "切换到网页界面",
   "ocMainChats": "主会话",
   "ocLanguage": "语言",
-  "ocLicenses": "开源许可"
+  "ocLicenses": "开源许可",
+  "ocReceivedFileDownloads": "保存到 Download/Claw-Go"
 }

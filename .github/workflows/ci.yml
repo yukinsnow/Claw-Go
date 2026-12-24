@@ -33,5 +33,19 @@ jobs:
       - run: tooling/build-ipa.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Claw-Go-unsigned
+          name: Claw-Go-unsigned-ipa
           path: build/*.ipa*
+  apk:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.47.9, channel: stable, cache: true}
+      - run: tooling/build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Claw-Go-apk
+          path: build/*.apk*

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,7 +23,7 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
   String? _last;
   Timer? _heartbeat;
   void _live({bool force = false}) {
-    if (defaultTargetPlatform != TargetPlatform.iOS || !mounted) return;
+    if (!mounted) return;
     final state = taskSnapshot(_gateways.keys);
     final key = jsonEncode(state);
     if (!force && key == _last) return;
@@ -40,13 +39,13 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
     } on MissingPluginException {
       return;
     } on PlatformException catch (e) {
-      debugPrint('Live Activity: ${e.code}');
+      debugPrint('Running tasks: ${e.code}');
     }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed || defaultTargetPlatform != TargetPlatform.iOS) return;
+    if (state != AppLifecycleState.resumed) return;
     for (final c in _gateways.keys.where((c) => c.connected)) {
       unawaited(c.guard(c.refreshSessions));
     }

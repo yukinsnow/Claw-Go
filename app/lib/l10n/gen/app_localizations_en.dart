@@ -195,73 +195,10 @@ class L10nEn extends L10n {
   String get botsGlyphWebSearch => 'Web search';
 
   @override
-  String get catalogCurrentChat => 'Current chat';
-
-  @override
   String get catalogChatDetails => 'Chat details';
 
   @override
-  String get catalogArtifacts => 'Output files';
-
-  @override
-  String get catalogFiles => 'Files';
-
-  @override
-  String get catalogFilesSummary => 'Browse and preview';
-
-  @override
   String get catalogExport => 'Export chat log';
-
-  @override
-  String get catalogPlanGoal => 'Plan and goal';
-
-  @override
-  String get catalogSkills => 'Skills';
-
-  @override
-  String get catalogAutomationSection => 'Automation';
-
-  @override
-  String get catalogSchedules => 'Automations';
-
-  @override
-  String get catalogModels => 'Models';
-
-  @override
-  String get catalogPlugins => 'Plugins';
-
-  @override
-  String get catalogSearch => 'Search chats';
-
-  @override
-  String get catalogNotifications => 'Notifications';
-
-  @override
-  String get catalogNotificationsSummary => 'Completion and approval alerts';
-
-  @override
-  String get catalogWorkspaces => 'Workspaces';
-
-  @override
-  String get catalogRemoteSummary => 'Connect to a computer or server';
-
-  @override
-  String get catalogAllFeatures => 'All features';
-
-  @override
-  String get catalogOpenChatFirst => 'Open a chat first';
-
-  @override
-  String get catalogNoOpenChat => 'No chat open';
-
-  @override
-  String get catalogOpenChat => 'Currently open chat';
-
-  @override
-  String get catalogOpenOrCreateChat => 'Open or start a chat first';
-
-  @override
-  String get catalogAllSettings => 'All settings';
 
   @override
   String get chatChats => 'Chats';
@@ -284,19 +221,16 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get chatOpenAttachmentFailed => 'Couldn’t open attachment';
-
-  @override
   String get chatGoToSettings => 'Open settings';
 
   @override
-  String get chatConnectToSend => 'Connect to the engine to send';
+  String get chatConnectToSend => 'Connect to a Gateway to send';
 
   @override
   String get chatGeneratingSteerHint => 'Generating · Type to steer';
 
   @override
-  String get chatComposerHint => 'Message DSH…';
+  String get chatComposerHint => 'Message your agent…';
 
   @override
   String get chatStopGenerating => 'Stop generating';
@@ -587,16 +521,10 @@ class L10nEn extends L10n {
   String get commonRemoteHost => 'Remote host';
 
   @override
-  String get commonWeb => 'Web';
-
-  @override
   String get commonFollowSystem => 'System';
 
   @override
   String get commonCompleted => 'Completed';
-
-  @override
-  String get commonStopped => 'Stopped';
 
   @override
   String get commonCancelled => 'Cancelled';
@@ -632,17 +560,7 @@ class L10nEn extends L10n {
   String get fileImageName => 'image';
 
   @override
-  String get harmonyReminderSet => 'Reminder set';
-
-  @override
-  String get harmonyReminderRefused =>
-      'System declined the reminder—nothing set (may be at its limit or unavailable here).';
-
-  @override
   String get hubSettingsAppearance => 'Appearance';
-
-  @override
-  String get hubSettingsEngineExtensions => 'Engine and extensions';
 
   @override
   String get hubSettingsAllFeatures => 'All features';
@@ -807,7 +725,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ocNotifications => 'iOS notifications';
+  String get ocNotifications => 'Notifications';
 
   @override
   String get ocNotificationDone => 'Task completed. Tap to open the conversation.';
@@ -820,7 +738,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocNotificationLimit =>
-      'Notifications require events to reach this device. Delivery is not guaranteed while iOS suspends or closes the app; APNs remote push is not configured.';
+      'Notifications require events to reach this device. Delivery is not guaranteed while the system suspends or closes the app; there is no remote push.';
 
   @override
   String get ocNotificationPrivacy =>
@@ -831,7 +749,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocNotificationPermissionHint =>
-      'Allow Claw-Go notifications in iOS Settings. Banners and sounds remain subject to Focus and system settings.';
+      'Allow Claw-Go notifications in system settings. Banners and sounds remain subject to Do Not Disturb and system settings.';
 
   @override
   String get ocNotificationTest => 'Send test notification';
@@ -875,9 +793,6 @@ class L10nEn extends L10n {
       'Only removes the group. Conversations are retained and become ungrouped; directories and files are not deleted.';
 
   @override
-  String get ocFeatureHubSubtitle => 'OpenClaw tools and conversation features, in one place';
-
-  @override
   String get ocFeatureScopeChanged => 'Connection or conversation changed. Close this page and reopen it.';
 
   @override
@@ -888,26 +803,6 @@ class L10nEn extends L10n {
   String get ocFeatureEmpty => 'No data in this scope yet';
 
   @override
-  String get ocFeaturePreviewUnavailable => 'This format or size cannot be previewed here. Use the Gateway web UI.';
-
-  @override
-  String get ocFeatureDetailsSummary => 'Model, status, directory and usage';
-
-  @override
-  String get ocFeatureArtifactsSummary => 'List assistant-delivered outputs';
-
-  @override
-  String get ocFeatureArtifactsNote =>
-      'Only assistant-delivered artifacts are listed. Tap an item for metadata, bounded byte downloads, supported previews and system sharing. URL-only downloads use the Gateway web UI.';
-
-  @override
-  String get ocFeatureFilesNote =>
-      'Read-only files referenced by this conversation. Tap to preview; this is not a device-wide file manager.';
-
-  @override
-  String get ocFeatureExportSummary => 'Share recent display history as JSON';
-
-  @override
   String get ocFeatureExportNote =>
       'Exports up to 150 recent display messages returned by the Gateway. This is not a full transcript or ZIP backup. It can contain private conversation content and attachments. Tap below only when you want to open the system share sheet.';
 
@@ -915,48 +810,7 @@ class L10nEn extends L10n {
   String get ocFeatureExportAction => 'Export JSON and open share sheet';
 
   @override
-  String get ocFeatureProgressSummary => 'Read the current progress card and plan';
-
-  @override
-  String get ocFeatureSkillsSummary => 'Available skills and missing requirements';
-
-  @override
-  String get ocFeatureCronSummary => 'View scheduled and recurring jobs';
-
-  @override
-  String get ocFeatureReadOnly =>
-      'Read-only inventory. This page does not install, modify, run or remove items; use the Gateway web UI for management. Automation lists the first 100 jobs.';
-
-  @override
-  String get ocFeaturePluginsSummary => 'Plugin inventory and status';
-
-  @override
-  String get ocFeatureAgentsSummary => 'Configured agents on this Gateway';
-
-  @override
-  String get ocFeatureTools => 'Tools';
-
-  @override
-  String get ocFeatureSearchSummary => 'Find conversations by title';
-
-  @override
-  String get ocFeatureWorkspaceSummary => 'Filter groups and set new-chat directories';
-
-  @override
-  String get ocFeatureGatewayWeb => 'Gateway official interface; may require login';
-
-  @override
-  String get ocFeatureModelsSummary => 'Switch the current conversation model';
-
-  @override
-  String get ocFeatureArtifactDownloadNote =>
-      'Loads up to 20 MB from this Gateway only. URL-only and unsupported downloads are not fetched. Images and text can be previewed; sharing/saving requires the separate Share action.';
-
-  @override
   String get ocFeatureLoadArtifact => 'Load attachment';
-
-  @override
-  String get ocFeatureShareArtifact => 'Share / save to Files';
 
   @override
   String get ocApiQuota => 'API quota';
@@ -1298,7 +1152,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocReceivedFileNote =>
-      'Download first, then preview, save to Claw-Go in Files on iOS, or use the system share sheet. Up to 100 MB; never automatically installed or extracted. Filenames follow the Gateway; if an IPA was renamed ZIP, change it back to .ipa.';
+      'Download first, then preview, save to this device, or use the system share sheet. Up to 100 MB; never automatically installed or extracted. Filenames follow the Gateway; if an app package was renamed ZIP, change the extension back.';
 
   @override
   String get ocReceivedFileFailed =>
@@ -1491,15 +1345,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneDecisionContinued => 'You continued';
-
-  @override
-  String get phoneDecisionDone => 'Executed';
-
-  @override
-  String get phoneDecisionTimeout => 'Timed out';
-
-  @override
   String get phoneAccentMist => 'Mist';
 
   @override
@@ -1521,68 +1366,13 @@ class L10nEn extends L10n {
   String get phoneAccentCustom => 'Custom';
 
   @override
-  String get remoteDshMode => 'Instance management';
-
-  @override
-  String get remoteManaged => 'Managed';
-
-  @override
-  String get remoteAttachOnly => 'Attach only';
-
-  @override
-  String get remoteManagedHelp =>
-      'Starts or reuses app-managed DSH. Never auto-replaces a live instance that can’t be reused.';
-
-  @override
-  String get remoteAttachOnlyHelp =>
-      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
-
-  @override
-  String get remoteDshPort => 'Remote DSH port';
-
-  @override
-  String get remoteDshToken => 'DSH launch token';
-
-  @override
-  String get remoteDshTokenHelp =>
-      'Paste the token from the existing instance’s launch URL. Stored securely on this phone only.';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      'Existing instances aren’t probed for a home folder. Enter a remote absolute path, or leave blank for DSH’s default.';
-
-  @override
-  String get remoteSshCompression => 'SSH compression';
-
-  @override
-  String get remoteSshCompressionHelp =>
-      'On by default. Enables compression after auth, falling back to uncompressed if unsupported.';
-
-  @override
-  String get remoteRestartManaged => 'Restart managed DSH';
-
-  @override
-  String get remoteRestartManagedWarning =>
-      'Stops and restarts the remote DSH tracked by the app, which may interrupt other clients and active chats.\n\nMake sure no one else is using it first. Regular connection tests never do this.';
-
-  @override
-  String get remoteErrSharedInstance =>
-      'Managed DSH is running on the host, but its start command differs or its launch log is missing.\n\nIt wasn’t auto-restarted to protect shared use. Check settings, switch to “Attach only”, or choose “Restart managed DSH” in Edit host.';
-
-  @override
-  String get remoteErrAttachSettings => 'Enter a valid remote DSH port and launch token';
-
-  @override
-  String get remoteDshAttached => 'Connected to existing DSH';
-
-  @override
   String get remoteStepConnect => 'Connect to server';
 
   @override
   String get remoteStepVerifyHostKey => 'Verify host fingerprint';
 
   @override
-  String get remoteStepStartDsh => 'Start DSH';
+  String get remoteStepStartDsh => 'Start the remote service';
 
   @override
   String get remoteStepTunnel => 'Create tunnel';
@@ -1600,100 +1390,6 @@ class L10nEn extends L10n {
   String remoteReconnectAttempt(int count) {
     return 'Reconnecting · Attempt $count';
   }
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return 'Using running DSH (port $port)';
-  }
-
-  @override
-  String get remoteBootstrapStarting => 'Starting remote DSH…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return '“$command” not found on the host';
-  }
-
-  @override
-  String get remoteErrDshMissing =>
-      'dsh isn’t installed on this host. Install it first, or enter its full path as the start command.';
-
-  @override
-  String get remoteStartCommandExample => 'Example start command: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => 'Remote DSH took too long to start';
-
-  @override
-  String get remoteErrDshExited => 'Remote DSH exited right after starting';
-
-  @override
-  String get remoteErrDshStart => 'Couldn’t start remote DSH';
-
-  @override
-  String remoteExitCode(int code) {
-    return 'Exit code $code';
-  }
-
-  @override
-  String get remoteErrNoShell => 'Host has no sh. Only Linux and macOS are supported.';
-
-  @override
-  String get remoteErrFingerprintChanged => 'Host fingerprint changed. Disconnected.';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => 'Host fingerprint hasn’t been confirmed';
-
-  @override
-  String get remoteHostTrustCancelled => 'Host trust cancelled';
-
-  @override
-  String get remoteCheckingDsh => 'Checking remote DSH…';
-
-  @override
-  String get remoteErrDshPort => 'Can’t reach the remote DSH port';
-
-  @override
-  String get remoteDshReused => 'Using DSH already running on the host';
-
-  @override
-  String get remoteDshStarted => 'Started DSH on the host';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      'Remote DSH rejected the token and wasn’t auto-restarted. Check the token, or manually restart the managed instance in Edit host.';
-
-  @override
-  String get remoteErrDshSignIn => 'Couldn’t sign in to remote DSH';
-
-  @override
-  String get remoteErrDshTunnel => 'Couldn’t connect to DSH through the tunnel';
-
-  @override
-  String get remoteErrDshSignInExpired => 'Remote DSH sign-in expired';
-
-  @override
-  String get remoteErrDshStopped => 'Remote DSH stopped running';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH disconnected';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH isn’t responding';
-
-  @override
-  String remoteRetryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Retried $count times',
-      one: 'Retried once',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => 'SSH disconnected after a network change';
 
   @override
   String get remoteErrPasswordMissing => 'Enter a password';
@@ -1825,7 +1521,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteDeleteHostBody =>
-      'Deletes this host’s settings, saved password, and private key from this phone. DSH and chats on the host stay intact.';
+      'Deletes this host’s settings, saved password, and private key from this phone. The Gateway and chats on the host stay intact.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -1842,7 +1538,7 @@ class L10nEn extends L10n {
   String get remoteEditHost => 'Edit host';
 
   @override
-  String get remoteSshHostIntro => 'Connect to DSH on your computer or server';
+  String get remoteSshHostIntro => 'Connect to your computer or server over SSH';
 
   @override
   String get remoteHostBasicInfo => 'Basic information';
@@ -1883,18 +1579,6 @@ class L10nEn extends L10n {
 
   @override
   String get remotePrivateKeyPassword => 'Private key passphrase (optional)';
-
-  @override
-  String get remoteStartCommand => 'Start command';
-
-  @override
-  String get remoteStartCommandHelp => 'If installed with nvm, you can enter the full path';
-
-  @override
-  String get remoteWorkingDirectory => 'Working directory (optional)';
-
-  @override
-  String get remoteWorkingDirectoryHelp => 'Default folder for new chats. Supports ~/.';
 
   @override
   String get remoteHostFingerprint => 'Host fingerprint';
@@ -1947,18 +1631,8 @@ class L10nEn extends L10n {
   String get remoteWorkspaceManage => 'Manage workspaces';
 
   @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return 'If the host was reinstalled or replaced, reset its fingerprint in host settings.\nSaved: $saved\nReceived: $received ($type)';
-  }
-
-  @override
   String remoteHostKeyVerifyCommand(String command) {
-    return 'Run $command on the host to verify this fingerprint. DSH will block connections if it ever changes.';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return 'DSH not installed? Run $command on the host.';
+    return 'Run $command on the host to verify this fingerprint. Claw-Go will block connections if it ever changes.';
   }
 
   @override
@@ -2002,7 +1676,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteAboutAttribution =>
-      'Claw-Go is a modified version of DSH Go by ccch1mneyyy. The app code is licensed under AGPL-3.0; third-party code, names and assets remain subject to their respective licenses and terms. This is not an official DeepSeek product.';
+      'Claw-Go is a modified version of DSH Go by ccch1mneyyy. The app code is licensed under AGPL-3.0; third-party code, names and assets remain subject to their respective licenses and terms. This is not an official OpenClaw, DSH Go or DeepSeek product.';
 
   @override
   String get remoteAboutLinkFailed => 'Could not open the link. Please try again with a browser.';
@@ -2074,9 +1748,6 @@ class L10nEn extends L10n {
   String get speechCallTile => 'Voice call';
 
   @override
-  String get stateAppDisclaimer => 'Built on DeepSeek Harness · Unofficial DeepSeek app';
-
-  @override
   String get statePrivateKeyTooLarge => 'File is too large to be a private key';
 
   @override
@@ -2090,15 +1761,6 @@ class L10nEn extends L10n {
 
   @override
   String get stateQuestionPending => 'Needs an answer';
-
-  @override
-  String get stateTileDuotone => 'Duotone';
-
-  @override
-  String get stateTileGeometric => 'Geometric';
-
-  @override
-  String get stateTileGlassy => 'Glass';
 
   @override
   String get stateUiNative => 'Native';
@@ -2130,61 +1792,6 @@ class L10nEn extends L10n {
   String get stateUiWeb => 'Web';
 
   @override
-  String get appSlogan => 'Anytime, anywhere. Just Go!';
-
-  @override
-  String get systemActionsOpenedUi => 'Page opened';
-
-  @override
-  String get systemActionsResultUnknown => 'Outcome unknown';
-
-  @override
-  String get systemActionsNotSupported => 'Not supported';
-
-  @override
-  String get systemActionsNotRun => 'Didn\'t run';
-
-  @override
-  String get systemActionsResultOpened => 'Page opened; couldn’t verify whether the action was completed there.';
-
-  @override
-  String get systemActionsResultContinued =>
-      'You tapped “Continue”—this only records your confirmation, not completion in another app.';
-
-  @override
-  String get systemActionsResultNotified => 'The notification was sent. Whether you saw it isn\'t known.';
-
-  @override
-  String get systemActionsResultReminder =>
-      'Handed to system reminders—the system will trigger it without starting the engine.';
-
-  @override
-  String get systemActionsResultClipboard => 'The text is on the clipboard.';
-
-  @override
-  String get systemActionsResultUnknownDetail =>
-      'The system call may have run with an unknown result. It won’t auto-retry—please check the actual state.';
-
-  @override
-  String get systemActionsResultUnsupported => 'HarmonyOS doesn\'t support this action. Nothing ran.';
-
-  @override
-  String get systemActionsResultOffScreen => 'DSH Go wasn\'t on screen. Nothing ran.';
-
-  @override
-  String get systemActionsResultUnavailable =>
-      'System actions are off or unreachable, so nothing ran. Check Settings → System actions.';
-
-  @override
-  String get systemActionsResultStopped => 'Stopped.';
-
-  @override
-  String get systemActionsResultTimeout => 'Timed out with no outcome.';
-
-  @override
-  String get systemActionsResultNotRun => 'Nothing ran.';
-
-  @override
   String get viewArtifactImageFailed => 'Can’t display this image';
 
   @override
@@ -2198,4 +1805,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocLicenses => 'Open-source licences';
+
+  @override
+  String get ocReceivedFileDownloads => 'Save to Download/Claw-Go';
 }

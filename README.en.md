@@ -1,6 +1,6 @@
 <p align="center"><img src="app/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon.png" width="112" alt="Claw-Go"></p>
 <h1 align="center">Claw-Go</h1>
-<p align="center">A native iOS client for your own <a href="https://github.com/openclaw/openclaw">OpenClaw</a> Gateway.</p>
+<p align="center">An iOS and Android client for your own <a href="https://github.com/openclaw/openclaw">OpenClaw</a> Gateway.</p>
 <p align="center"><a href="README.md">中文</a> · English</p>
 
 > Forked from [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (DSH Go 1.9.0, AGPL-3.0). The interface grew out of DSH Go; Claw-Go drops the DSH engine and talks only to OpenClaw. This is a community project, not an official OpenClaw or DSH Go app.
@@ -22,7 +22,7 @@
 - **Several routes, fastest first**: give one Gateway several addresses. Claw-Go measures them together before connecting, uses the fastest and moves to the next if one fails.
 - **Many conversations**: sorted by agent and group, with running, unread and done marked. Reopening the app returns to the last one.
 - **Multiple hosts and SSH**: save several Gateways, or reach one that only listens locally through an SSH tunnel.
-- **Live Activity**: running tasks on the Lock Screen and in the Dynamic Island (iOS 16.2 or later).
+- **Progress without opening the app**: on the Lock Screen and in the Dynamic Island on iOS 16.2 or later, and as an ongoing notification on Android.
 - **Images and files**: send images, videos and files. What you receive is cached on the device to preview, save or clear.
 - **Readable offline**: recent conversations are kept encrypted on the device.
 - **Quota and usage**: usage by model. API balances and subscription windows need a matching usage plugin on the Gateway.
@@ -30,9 +30,10 @@
 
 ## Install
 
-You need iOS 15 or later and an OpenClaw Gateway you can reach.
+You need an OpenClaw Gateway you can reach. Claw-Go is not in the app stores.
 
-Claw-Go is not on the App Store. The built IPA is unsigned; sign it with your own certificate. Keep `PlugIns/ClawLive.appex` and sign it too, or the Live Activity will not work.
+- **Android 10 or later**: install the `arm64-v8a` APK, or `armeabi-v7a` on very old 32-bit phones.
+- **iOS 15 or later**: the IPA is unsigned; sign it with your own certificate. Keep `PlugIns/ClawLive.appex` and sign it too, or the Live Activity will not work.
 
 ### Connect to a Gateway
 
@@ -44,15 +45,18 @@ To add a backup route, open **Access channels** in the connection settings. Only
 
 ## Build it yourself
 
-You need macOS, Xcode 26 or later, and Flutter 3.47.9.
+You need Flutter 3.47.9. Android builds also need JDK 17 or later and the Android SDK; iOS builds need macOS and Xcode 26 or later.
 
 ```bash
 git clone https://github.com/yukinsnow/Claw-Go.git
 cd Claw-Go
-tooling/build-ipa.sh          # writes build/Claw-Go-<version>-unsigned.ipa
+tooling/build-apk.sh          # writes build/Claw-Go-<version>-<abi>.apk
+tooling/build-ipa.sh          # writes build/Claw-Go-<version>-unsigned.ipa (macOS only)
 ```
 
-To run it on your own phone, open `app/ios/Runner.xcworkspace` in Xcode, choose your team for `Runner` and `ClawLive`, and change the bundle IDs to your own (the `ClawLive` ID must start with the `Runner` ID).
+APKs are signed with the debug key by default. To use your own, put the keystore and a `key.properties` in `app/android/`; the note at the top of `app/android/app/build.gradle.kts` lists its fields. Neither file is ever committed.
+
+To run the iOS app on your own phone, open `app/ios/Runner.xcworkspace` in Xcode, choose your team for `Runner` and `ClawLive`, and change the bundle IDs to your own (the `ClawLive` ID must start with the `Runner` ID).
 
 No Gateway yet? Demo mode shows the interface with made-up data:
 
@@ -73,14 +77,13 @@ The interface tests need Noto Sans CJK (the Light, Regular and Bold `.ttc` files
 ## Privacy
 
 - The app connects straight to the address you enter. There is no relay server and no analytics.
-- Tokens, SSH passwords and private keys are stored in the iOS keychain.
+- Tokens, SSH passwords and private keys stay in the system's secure storage (the iOS keychain, the Android Keystore). The Android app opts out of system backups.
 - Latency checks only request `/healthz` and never send the token.
 - Web images in replies load from the site that hosts them. Previewing a Mermaid chart downloads its renderer from a public CDN.
 
 ## Known limits
 
-- There is no push service. Once iOS suspends the app, notifications and the Live Activity may stop updating until you open it again.
-- iOS only.
+- There is no push service. Once the system suspends the app, notifications and task progress may stop updating until you open it again.
 
 ## License
 

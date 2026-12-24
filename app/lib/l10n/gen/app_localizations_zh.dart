@@ -157,73 +157,10 @@ class L10nZh extends L10n {
   String get botsGlyphWebSearch => '联网搜索';
 
   @override
-  String get catalogCurrentChat => '当前对话';
-
-  @override
   String get catalogChatDetails => '对话详情';
 
   @override
-  String get catalogArtifacts => '产出的文件';
-
-  @override
-  String get catalogFiles => '文件';
-
-  @override
-  String get catalogFilesSummary => '浏览与预览';
-
-  @override
   String get catalogExport => '导出对话日志';
-
-  @override
-  String get catalogPlanGoal => '计划与目标';
-
-  @override
-  String get catalogSkills => '技能';
-
-  @override
-  String get catalogAutomationSection => '自动化';
-
-  @override
-  String get catalogSchedules => '自动化任务';
-
-  @override
-  String get catalogModels => '模型';
-
-  @override
-  String get catalogPlugins => '插件';
-
-  @override
-  String get catalogSearch => '搜索对话';
-
-  @override
-  String get catalogNotifications => '通知';
-
-  @override
-  String get catalogNotificationsSummary => '完成与待确认提醒';
-
-  @override
-  String get catalogWorkspaces => '工作区';
-
-  @override
-  String get catalogRemoteSummary => '连接电脑或服务器';
-
-  @override
-  String get catalogAllFeatures => '全部功能';
-
-  @override
-  String get catalogOpenChatFirst => '先打开一个对话';
-
-  @override
-  String get catalogNoOpenChat => '还没打开对话';
-
-  @override
-  String get catalogOpenChat => '当前打开的对话';
-
-  @override
-  String get catalogOpenOrCreateChat => '先在聊天里打开或新建一个';
-
-  @override
-  String get catalogAllSettings => '全部设置';
 
   @override
   String get chatChats => '对话列表';
@@ -240,19 +177,16 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get chatOpenAttachmentFailed => '没能打开附件';
-
-  @override
   String get chatGoToSettings => '去设置';
 
   @override
-  String get chatConnectToSend => '连接引擎后即可发送';
+  String get chatConnectToSend => '连接 Gateway 后即可发送';
 
   @override
   String get chatGeneratingSteerHint => '生成中 · 可直接插话';
 
   @override
-  String get chatComposerHint => '给 DSH 发消息…';
+  String get chatComposerHint => '给 Agent 发消息…';
 
   @override
   String get chatStopGenerating => '停止生成';
@@ -532,16 +466,10 @@ class L10nZh extends L10n {
   String get commonRemoteHost => '远程主机';
 
   @override
-  String get commonWeb => '网页版';
-
-  @override
   String get commonFollowSystem => '跟随系统';
 
   @override
   String get commonCompleted => '已完成';
-
-  @override
-  String get commonStopped => '已停止';
 
   @override
   String get commonCancelled => '已取消';
@@ -576,16 +504,7 @@ class L10nZh extends L10n {
   String get fileImageName => '图片';
 
   @override
-  String get harmonyReminderSet => '已设提醒';
-
-  @override
-  String get harmonyReminderRefused => '系统未接受提醒，未设置（可能达上限或本版未开通）。';
-
-  @override
   String get hubSettingsAppearance => '外观';
-
-  @override
-  String get hubSettingsEngineExtensions => '引擎与扩展';
 
   @override
   String get hubSettingsAllFeatures => '全部功能';
@@ -746,7 +665,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get ocNotifications => 'iOS 系统通知';
+  String get ocNotifications => '系统通知';
 
   @override
   String get ocNotificationDone => '任务已完成，点击查看会话。';
@@ -758,7 +677,7 @@ class L10nZh extends L10n {
   String get ocNotificationAttention => '收到新提醒，需要你确认或回答。';
 
   @override
-  String get ocNotificationLimit => '仅对设备实际收到的事件发通知。iOS 挂起或退出 App 后无法保证实时接收；未接入 APNs 远程推送。';
+  String get ocNotificationLimit => '仅对设备实际收到的事件发通知。系统挂起或关闭 App 后无法保证实时接收；没有接入远程推送。';
 
   @override
   String get ocNotificationPrivacy => '任务完成、失败及待确认提醒；锁屏不显示对话内容、主机地址或凭据。';
@@ -767,7 +686,7 @@ class L10nZh extends L10n {
   String get ocNotificationPermission => '打开系统通知设置';
 
   @override
-  String get ocNotificationPermissionHint => '请在 iOS 设置中允许 Claw-Go 通知。横幅与声音仍受专注模式和系统设置控制。';
+  String get ocNotificationPermissionHint => '请在系统设置中允许 Claw-Go 通知。横幅与声音仍受勿扰模式和系统设置控制。';
 
   @override
   String get ocNotificationTest => '发送测试通知';
@@ -808,9 +727,6 @@ class L10nZh extends L10n {
   String get ocGroupRemoveBody => '仅移除分组，对话保留并移至未分组；不会删除目录或文件。';
 
   @override
-  String get ocFeatureHubSubtitle => 'OpenClaw 的对话与工具功能，都在这里';
-
-  @override
   String get ocFeatureScopeChanged => '连接或当前对话已变化，请返回后重新打开此页面。';
 
   @override
@@ -820,70 +736,13 @@ class L10nZh extends L10n {
   String get ocFeatureEmpty => '当前范围暂无数据';
 
   @override
-  String get ocFeaturePreviewUnavailable => '此格式或大小暂不支持原生预览，请使用 Gateway 网页版。';
-
-  @override
-  String get ocFeatureDetailsSummary => '模型、状态、目录与用量';
-
-  @override
-  String get ocFeatureArtifactsSummary => '查看助手交付的产出文件';
-
-  @override
-  String get ocFeatureArtifactsNote => '仅列出助手交付的产出；点击可查看信息、加载字节型附件、预览支持的格式并通过系统分享。仅 URL 型下载请用 Gateway 网页版。';
-
-  @override
-  String get ocFeatureFilesNote => '只读展示当前对话涉及的文件，点击可预览；不是整台设备的文件管理器。';
-
-  @override
-  String get ocFeatureExportSummary => '以 JSON 分享近期显示记录';
-
-  @override
   String get ocFeatureExportNote => '导出 Gateway 返回的最近最多 150 条显示消息，不是完整会话或 ZIP 备份。可能包含私密对话与附件；确认需要后点击下方按钮打开系统分享。';
 
   @override
   String get ocFeatureExportAction => '导出 JSON 并打开分享';
 
   @override
-  String get ocFeatureProgressSummary => '查看当前进度卡与计划';
-
-  @override
-  String get ocFeatureSkillsSummary => '可用技能与缺少的依赖';
-
-  @override
-  String get ocFeatureCronSummary => '查看定时与周期任务';
-
-  @override
-  String get ocFeatureReadOnly => '当前为只读清单，不会安装、修改、运行或删除项目；管理操作请用 Gateway 网页版。自动化清单显示前 100 项。';
-
-  @override
-  String get ocFeaturePluginsSummary => '插件清单与状态';
-
-  @override
-  String get ocFeatureAgentsSummary => 'Gateway 中已配置的助手';
-
-  @override
-  String get ocFeatureTools => '工具';
-
-  @override
-  String get ocFeatureSearchSummary => '按标题查找对话';
-
-  @override
-  String get ocFeatureWorkspaceSummary => '筛选分组与设置新对话目录';
-
-  @override
-  String get ocFeatureGatewayWeb => 'Gateway 官方界面，可能需要登录';
-
-  @override
-  String get ocFeatureModelsSummary => '切换当前对话使用的模型';
-
-  @override
-  String get ocFeatureArtifactDownloadNote => '仅从当前 Gateway 加载最多 20 MB 的字节附件，不自动请求 URL 型或不支持的下载。图片与文本可预览，分享／保存需另点分享。';
-
-  @override
   String get ocFeatureLoadArtifact => '加载附件';
-
-  @override
-  String get ocFeatureShareArtifact => '分享／保存到文件';
 
   @override
   String get ocApiQuota => 'API 额度';
@@ -1221,7 +1080,7 @@ class L10nZh extends L10n {
 
   @override
   String get ocReceivedFileNote =>
-      '先下载附件，再预览、在 iOS 保存到“文件”的 Claw-Go 目录，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若 IPA 被命名为 ZIP，请手动改回 .ipa。';
+      '先下载附件，再预览、保存到本机，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若安装包被命名为 ZIP，请手动改回原来的扩展名。';
 
   @override
   String get ocReceivedFileFailed => '附件下载、保存或分享失败：请重试、确认会话权限，或检查是否超过 100 MB。';
@@ -1411,15 +1270,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneDecisionContinued => '你点了继续';
-
-  @override
-  String get phoneDecisionDone => '已执行';
-
-  @override
-  String get phoneDecisionTimeout => '超时';
-
-  @override
   String get phoneAccentMist => '雾蓝';
 
   @override
@@ -1441,62 +1291,13 @@ class L10nZh extends L10n {
   String get phoneAccentCustom => '自定义';
 
   @override
-  String get remoteDshMode => '实例管理';
-
-  @override
-  String get remoteManaged => '托管启动';
-
-  @override
-  String get remoteAttachOnly => '只连接';
-
-  @override
-  String get remoteManagedHelp => '自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。';
-
-  @override
-  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
-
-  @override
-  String get remoteDshPort => '远端 DSH 端口';
-
-  @override
-  String get remoteDshToken => 'DSH 登录令牌';
-
-  @override
-  String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。';
-
-  @override
-  String get remoteSshCompression => 'SSH 压缩';
-
-  @override
-  String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
-
-  @override
-  String get remoteRestartManaged => '重启托管 DSH';
-
-  @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
-
-  @override
-  String get remoteErrSharedInstance =>
-      '远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。';
-
-  @override
-  String get remoteErrAttachSettings => '请填写有效的远端 DSH 端口和登录令牌';
-
-  @override
-  String get remoteDshAttached => '已连接既有 DSH';
-
-  @override
   String get remoteStepConnect => '连接服务器';
 
   @override
   String get remoteStepVerifyHostKey => '验证主机指纹';
 
   @override
-  String get remoteStepStartDsh => '启动 DSH';
+  String get remoteStepStartDsh => '启动远端服务';
 
   @override
   String get remoteStepTunnel => '建立隧道';
@@ -1514,92 +1315,6 @@ class L10nZh extends L10n {
   String remoteReconnectAttempt(int count) {
     return '重新连接中 · 第 $count 次';
   }
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return '复用已在运行的 DSH（端口 $port）';
-  }
-
-  @override
-  String get remoteBootstrapStarting => '正在远端启动 DSH…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return '远端找不到「$command」';
-  }
-
-  @override
-  String get remoteErrDshMissing => '主机未安装 dsh，请安装后重试，或在启动命令填完整路径';
-
-  @override
-  String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => '远端 DSH 启动超时';
-
-  @override
-  String get remoteErrDshExited => '远端 DSH 启动后立即退出';
-
-  @override
-  String get remoteErrDshStart => '没能在远端启动 DSH';
-
-  @override
-  String remoteExitCode(int code) {
-    return '退出码 $code';
-  }
-
-  @override
-  String get remoteErrNoShell => '主机上没有 sh，只支持 Linux 和 macOS';
-
-  @override
-  String get remoteErrFingerprintChanged => '主机指纹和上次不一致，已断开';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => '还没有确认主机指纹';
-
-  @override
-  String get remoteHostTrustCancelled => '已取消信任主机';
-
-  @override
-  String get remoteCheckingDsh => '检查远端的 DSH…';
-
-  @override
-  String get remoteErrDshPort => '远端 DSH 端口连不上';
-
-  @override
-  String get remoteDshReused => '复用了远端已在运行的 DSH';
-
-  @override
-  String get remoteDshStarted => '已在远端启动 DSH';
-
-  @override
-  String get remoteErrDshTokenRejected => '远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
-
-  @override
-  String get remoteErrDshSignIn => '没能登录远端 DSH';
-
-  @override
-  String get remoteErrDshTunnel => '没能通过隧道连接 DSH';
-
-  @override
-  String get remoteErrDshSignInExpired => '远端 DSH 登录已失效';
-
-  @override
-  String get remoteErrDshStopped => '远端 DSH 已停止运行';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH 连接已断开';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH 连接没有响应';
-
-  @override
-  String remoteRetryCount(int count) {
-    return '已重试 $count 次';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => '网络变化后 SSH 连接已断开';
 
   @override
   String get remoteErrPasswordMissing => '还没有填写密码';
@@ -1729,7 +1444,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。';
+  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Gateway 和对话不受影响。';
 
   @override
   String remoteErrReadKey(String error) {
@@ -1746,7 +1461,7 @@ class L10nZh extends L10n {
   String get remoteEditHost => '编辑主机';
 
   @override
-  String get remoteSshHostIntro => '连接你电脑或服务器上的 DSH';
+  String get remoteSshHostIntro => '通过 SSH 连接你的电脑或服务器';
 
   @override
   String get remoteHostBasicInfo => '基本信息';
@@ -1786,18 +1501,6 @@ class L10nZh extends L10n {
 
   @override
   String get remotePrivateKeyPassword => '私钥密码（可选）';
-
-  @override
-  String get remoteStartCommand => '启动命令';
-
-  @override
-  String get remoteStartCommandHelp => '用 nvm 安装的可以填完整路径';
-
-  @override
-  String get remoteWorkingDirectory => '工作目录（可选）';
-
-  @override
-  String get remoteWorkingDirectoryHelp => '新对话默认在这里，支持 ~/';
 
   @override
   String get remoteHostFingerprint => '主机指纹';
@@ -1850,18 +1553,8 @@ class L10nZh extends L10n {
   String get remoteWorkspaceManage => '管理工作区';
 
   @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return '确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：$saved\n这次收到：$received（$type）';
-  }
-
-  @override
   String remoteHostKeyVerifyCommand(String command) {
     return '在主机运行 $command 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return '还没装 DSH？在主机上运行 $command';
   }
 
   @override
@@ -1905,7 +1598,7 @@ class L10nZh extends L10n {
 
   @override
   String get remoteAboutAttribution =>
-      'Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 DeepSeek 官方产品。';
+      'Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 OpenClaw、DSH Go 或 DeepSeek 的官方产品。';
 
   @override
   String get remoteAboutLinkFailed => '无法打开链接，请使用浏览器重试。';
@@ -1976,9 +1669,6 @@ class L10nZh extends L10n {
   String get speechCallTile => '语音通话';
 
   @override
-  String get stateAppDisclaimer => '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用';
-
-  @override
   String get statePrivateKeyTooLarge => '文件太大，不像是私钥';
 
   @override
@@ -1992,15 +1682,6 @@ class L10nZh extends L10n {
 
   @override
   String get stateQuestionPending => '待回答';
-
-  @override
-  String get stateTileDuotone => '扁平双色';
-
-  @override
-  String get stateTileGeometric => '极简几何';
-
-  @override
-  String get stateTileGlassy => '玻璃渐变';
 
   @override
   String get stateUiNative => '原生';
@@ -2032,57 +1713,6 @@ class L10nZh extends L10n {
   String get stateUiWeb => '网页';
 
   @override
-  String get appSlogan => '随时随刻，想go就Go！';
-
-  @override
-  String get systemActionsOpenedUi => '已打开界面';
-
-  @override
-  String get systemActionsResultUnknown => '结果未知';
-
-  @override
-  String get systemActionsNotSupported => '不支持';
-
-  @override
-  String get systemActionsNotRun => '没有执行';
-
-  @override
-  String get systemActionsResultOpened => '已打开界面，但无法确认后续是否办完。';
-
-  @override
-  String get systemActionsResultContinued => '你点了「继续」——仅表示你已确认，不代表其他应用里的步骤已完成。';
-
-  @override
-  String get systemActionsResultNotified => '通知已发出，不确定你有没有看到。';
-
-  @override
-  String get systemActionsResultReminder => '已交给系统提醒，到点由系统触发，不会唤醒引擎。';
-
-  @override
-  String get systemActionsResultClipboard => '文字已写入剪贴板。';
-
-  @override
-  String get systemActionsResultUnknownDetail => '调用可能已发出但结果未知。不会自动重试，请自行确认实际状态。';
-
-  @override
-  String get systemActionsResultUnsupported => '鸿蒙版不支持这个动作，没有执行。';
-
-  @override
-  String get systemActionsResultOffScreen => 'DSH Go 不在屏幕上，没有执行。';
-
-  @override
-  String get systemActionsResultUnavailable => '系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。';
-
-  @override
-  String get systemActionsResultStopped => '已停止。';
-
-  @override
-  String get systemActionsResultTimeout => '等待超时，没有结果。';
-
-  @override
-  String get systemActionsResultNotRun => '没有执行。';
-
-  @override
   String get viewArtifactImageFailed => '无法显示这张图片';
 
   @override
@@ -2096,4 +1726,7 @@ class L10nZh extends L10n {
 
   @override
   String get ocLicenses => '开源许可';
+
+  @override
+  String get ocReceivedFileDownloads => '保存到 Download/Claw-Go';
 }

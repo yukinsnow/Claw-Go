@@ -2,7 +2,7 @@ name: claw_go
 description: "Claw-Go — a native mobile client for your own OpenClaw Gateway"
 publish_to: 'none'
 # The build script stamps the IPA from this line.
-version: 0.2.0+47
+version: 0.2.1+48
 
 environment:
   sdk: ^3.13.4

@@ -5,8 +5,8 @@
 Claw-Go is a modified version of [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 1.9.0
 (upstream commit `94dec6671`), copyright ccch1mneyyy and contributors, AGPL-3.0; see [LICENSE](LICENSE).
 
-Main changes, December 2026: the DSH engine, phone control, tavern, companion, speech and Android and
-HarmonyOS targets were removed; the OpenClaw Gateway client, multi-route connection, media cache,
+Main changes, December 2026: the DSH engine, phone control, tavern, companion, speech and the HarmonyOS
+target were removed and the Android host was rewritten; the OpenClaw Gateway client, multi-route connection, media cache,
 Live Activity and usage pages were added. `app/ios/Runner/ClawFiles.swift` adapts parts of upstream's
 `DshPlugin.swift`. Upstream's brand and character art is not licensed under the AGPL and is not included.
 

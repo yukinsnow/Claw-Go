@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -274,14 +273,14 @@ class _GatewayReceivedFilePageState extends State<GatewayReceivedFilePage> {
               label: Text(l.ocFeatureLoadArtifact),
             ),
           ),
-          if (file != null && defaultTargetPlatform == TargetPlatform.iOS) ...[
+          if (file != null) ...[
             Padding(
               padding: const EdgeInsets.all(20),
               child: FilledButton.icon(
                 key: const ValueKey('received-file-native-save'),
                 icon: const Icon(Icons.save_alt),
                 onPressed: busy ? null : () => nativeFile(save: true),
-                label: Text(l.ocReceivedFileNativeSave),
+                label: Text(wordsForIos ? l.ocReceivedFileNativeSave : l.ocReceivedFileDownloads),
               ),
             ),
             Padding(

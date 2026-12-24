@@ -48,7 +48,7 @@ class ClawNotificationBridge {
       final target = ClawNotificationTarget.parse(await channel.invokeMethod<Object?>('listen'));
       if (target != null) onTap(target);
     } on MissingPluginException {
-      /* Non-iOS/test host. */
+      /* Test host. */
     } on PlatformException {
       /* Native bridge unavailable. */
     }

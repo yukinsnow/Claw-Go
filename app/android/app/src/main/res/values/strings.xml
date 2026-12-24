@@ -1,0 +1,7 @@
+<resources>
+    <string name="channel_alerts">Conversation alerts</string>
+    <string name="channel_tasks">Running tasks</string>
+    <string name="task_running">Running</string>
+    <string name="task_queued">Queued</string>
+    <string name="tasks_running">%1$d tasks running</string>
+</resources>

@@ -350,143 +350,17 @@ abstract class L10n {
   /// **'联网搜索'**
   String get botsGlyphWebSearch;
 
-  /// No description provided for @catalogCurrentChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前对话'**
-  String get catalogCurrentChat;
-
   /// No description provided for @catalogChatDetails.
   ///
   /// In zh, this message translates to:
   /// **'对话详情'**
   String get catalogChatDetails;
 
-  /// No description provided for @catalogArtifacts.
-  ///
-  /// In zh, this message translates to:
-  /// **'产出的文件'**
-  String get catalogArtifacts;
-
-  /// No description provided for @catalogFiles.
-  ///
-  /// In zh, this message translates to:
-  /// **'文件'**
-  String get catalogFiles;
-
-  /// No description provided for @catalogFilesSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'浏览与预览'**
-  String get catalogFilesSummary;
-
   /// No description provided for @catalogExport.
   ///
   /// In zh, this message translates to:
   /// **'导出对话日志'**
   String get catalogExport;
-
-  /// No description provided for @catalogPlanGoal.
-  ///
-  /// In zh, this message translates to:
-  /// **'计划与目标'**
-  String get catalogPlanGoal;
-
-  /// No description provided for @catalogSkills.
-  ///
-  /// In zh, this message translates to:
-  /// **'技能'**
-  String get catalogSkills;
-
-  /// No description provided for @catalogAutomationSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动化'**
-  String get catalogAutomationSection;
-
-  /// No description provided for @catalogSchedules.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动化任务'**
-  String get catalogSchedules;
-
-  /// No description provided for @catalogModels.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型'**
-  String get catalogModels;
-
-  /// No description provided for @catalogPlugins.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件'**
-  String get catalogPlugins;
-
-  /// No description provided for @catalogSearch.
-  ///
-  /// In zh, this message translates to:
-  /// **'搜索对话'**
-  String get catalogSearch;
-
-  /// No description provided for @catalogNotifications.
-  ///
-  /// In zh, this message translates to:
-  /// **'通知'**
-  String get catalogNotifications;
-
-  /// No description provided for @catalogNotificationsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成与待确认提醒'**
-  String get catalogNotificationsSummary;
-
-  /// No description provided for @catalogWorkspaces.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作区'**
-  String get catalogWorkspaces;
-
-  /// No description provided for @catalogRemoteSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接电脑或服务器'**
-  String get catalogRemoteSummary;
-
-  /// No description provided for @catalogAllFeatures.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部功能'**
-  String get catalogAllFeatures;
-
-  /// No description provided for @catalogOpenChatFirst.
-  ///
-  /// In zh, this message translates to:
-  /// **'先打开一个对话'**
-  String get catalogOpenChatFirst;
-
-  /// No description provided for @catalogNoOpenChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没打开对话'**
-  String get catalogNoOpenChat;
-
-  /// No description provided for @catalogOpenChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前打开的对话'**
-  String get catalogOpenChat;
-
-  /// No description provided for @catalogOpenOrCreateChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'先在聊天里打开或新建一个'**
-  String get catalogOpenOrCreateChat;
-
-  /// No description provided for @catalogAllSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部设置'**
-  String get catalogAllSettings;
 
   /// No description provided for @chatChats.
   ///
@@ -512,12 +386,6 @@ abstract class L10n {
   /// **'每条消息最多 {count} 个附件'**
   String chatAttachmentLimit(int count);
 
-  /// No description provided for @chatOpenAttachmentFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开附件'**
-  String get chatOpenAttachmentFailed;
-
   /// No description provided for @chatGoToSettings.
   ///
   /// In zh, this message translates to:
@@ -527,7 +395,7 @@ abstract class L10n {
   /// No description provided for @chatConnectToSend.
   ///
   /// In zh, this message translates to:
-  /// **'连接引擎后即可发送'**
+  /// **'连接 Gateway 后即可发送'**
   String get chatConnectToSend;
 
   /// No description provided for @chatGeneratingSteerHint.
@@ -539,7 +407,7 @@ abstract class L10n {
   /// No description provided for @chatComposerHint.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH 发消息…'**
+  /// **'给 Agent 发消息…'**
   String get chatComposerHint;
 
   /// No description provided for @chatStopGenerating.
@@ -1064,12 +932,6 @@ abstract class L10n {
   /// **'远程主机'**
   String get commonRemoteHost;
 
-  /// No description provided for @commonWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版'**
-  String get commonWeb;
-
   /// No description provided for @commonFollowSystem.
   ///
   /// In zh, this message translates to:
@@ -1081,12 +943,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'已完成'**
   String get commonCompleted;
-
-  /// No description provided for @commonStopped.
-  ///
-  /// In zh, this message translates to:
-  /// **'已停止'**
-  String get commonStopped;
 
   /// No description provided for @commonCancelled.
   ///
@@ -1148,29 +1004,11 @@ abstract class L10n {
   /// **'图片'**
   String get fileImageName;
 
-  /// No description provided for @harmonyReminderSet.
-  ///
-  /// In zh, this message translates to:
-  /// **'已设提醒'**
-  String get harmonyReminderSet;
-
-  /// No description provided for @harmonyReminderRefused.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统未接受提醒，未设置（可能达上限或本版未开通）。'**
-  String get harmonyReminderRefused;
-
   /// No description provided for @hubSettingsAppearance.
   ///
   /// In zh, this message translates to:
   /// **'外观'**
   String get hubSettingsAppearance;
-
-  /// No description provided for @hubSettingsEngineExtensions.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎与扩展'**
-  String get hubSettingsEngineExtensions;
 
   /// No description provided for @hubSettingsAllFeatures.
   ///
@@ -1475,7 +1313,7 @@ abstract class L10n {
   /// No description provided for @ocNotifications.
   ///
   /// In zh, this message translates to:
-  /// **'iOS 系统通知'**
+  /// **'系统通知'**
   String get ocNotifications;
 
   /// No description provided for @ocNotificationDone.
@@ -1499,7 +1337,7 @@ abstract class L10n {
   /// No description provided for @ocNotificationLimit.
   ///
   /// In zh, this message translates to:
-  /// **'仅对设备实际收到的事件发通知。iOS 挂起或退出 App 后无法保证实时接收；未接入 APNs 远程推送。'**
+  /// **'仅对设备实际收到的事件发通知。系统挂起或关闭 App 后无法保证实时接收；没有接入远程推送。'**
   String get ocNotificationLimit;
 
   /// No description provided for @ocNotificationPrivacy.
@@ -1517,7 +1355,7 @@ abstract class L10n {
   /// No description provided for @ocNotificationPermissionHint.
   ///
   /// In zh, this message translates to:
-  /// **'请在 iOS 设置中允许 Claw-Go 通知。横幅与声音仍受专注模式和系统设置控制。'**
+  /// **'请在系统设置中允许 Claw-Go 通知。横幅与声音仍受勿扰模式和系统设置控制。'**
   String get ocNotificationPermissionHint;
 
   /// No description provided for @ocNotificationTest.
@@ -1586,12 +1424,6 @@ abstract class L10n {
   /// **'仅移除分组，对话保留并移至未分组；不会删除目录或文件。'**
   String get ocGroupRemoveBody;
 
-  /// No description provided for @ocFeatureHubSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw 的对话与工具功能，都在这里'**
-  String get ocFeatureHubSubtitle;
-
   /// No description provided for @ocFeatureScopeChanged.
   ///
   /// In zh, this message translates to:
@@ -1610,42 +1442,6 @@ abstract class L10n {
   /// **'当前范围暂无数据'**
   String get ocFeatureEmpty;
 
-  /// No description provided for @ocFeaturePreviewUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'此格式或大小暂不支持原生预览，请使用 Gateway 网页版。'**
-  String get ocFeaturePreviewUnavailable;
-
-  /// No description provided for @ocFeatureDetailsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型、状态、目录与用量'**
-  String get ocFeatureDetailsSummary;
-
-  /// No description provided for @ocFeatureArtifactsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看助手交付的产出文件'**
-  String get ocFeatureArtifactsSummary;
-
-  /// No description provided for @ocFeatureArtifactsNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅列出助手交付的产出；点击可查看信息、加载字节型附件、预览支持的格式并通过系统分享。仅 URL 型下载请用 Gateway 网页版。'**
-  String get ocFeatureArtifactsNote;
-
-  /// No description provided for @ocFeatureFilesNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'只读展示当前对话涉及的文件，点击可预览；不是整台设备的文件管理器。'**
-  String get ocFeatureFilesNote;
-
-  /// No description provided for @ocFeatureExportSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'以 JSON 分享近期显示记录'**
-  String get ocFeatureExportSummary;
-
   /// No description provided for @ocFeatureExportNote.
   ///
   /// In zh, this message translates to:
@@ -1658,89 +1454,11 @@ abstract class L10n {
   /// **'导出 JSON 并打开分享'**
   String get ocFeatureExportAction;
 
-  /// No description provided for @ocFeatureProgressSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看当前进度卡与计划'**
-  String get ocFeatureProgressSummary;
-
-  /// No description provided for @ocFeatureSkillsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'可用技能与缺少的依赖'**
-  String get ocFeatureSkillsSummary;
-
-  /// No description provided for @ocFeatureCronSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看定时与周期任务'**
-  String get ocFeatureCronSummary;
-
-  /// No description provided for @ocFeatureReadOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前为只读清单，不会安装、修改、运行或删除项目；管理操作请用 Gateway 网页版。自动化清单显示前 100 项。'**
-  String get ocFeatureReadOnly;
-
-  /// No description provided for @ocFeaturePluginsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件清单与状态'**
-  String get ocFeaturePluginsSummary;
-
-  /// No description provided for @ocFeatureAgentsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'Gateway 中已配置的助手'**
-  String get ocFeatureAgentsSummary;
-
-  /// No description provided for @ocFeatureTools.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具'**
-  String get ocFeatureTools;
-
-  /// No description provided for @ocFeatureSearchSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'按标题查找对话'**
-  String get ocFeatureSearchSummary;
-
-  /// No description provided for @ocFeatureWorkspaceSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'筛选分组与设置新对话目录'**
-  String get ocFeatureWorkspaceSummary;
-
-  /// No description provided for @ocFeatureGatewayWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'Gateway 官方界面，可能需要登录'**
-  String get ocFeatureGatewayWeb;
-
-  /// No description provided for @ocFeatureModelsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换当前对话使用的模型'**
-  String get ocFeatureModelsSummary;
-
-  /// No description provided for @ocFeatureArtifactDownloadNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅从当前 Gateway 加载最多 20 MB 的字节附件，不自动请求 URL 型或不支持的下载。图片与文本可预览，分享／保存需另点分享。'**
-  String get ocFeatureArtifactDownloadNote;
-
   /// No description provided for @ocFeatureLoadArtifact.
   ///
   /// In zh, this message translates to:
   /// **'加载附件'**
   String get ocFeatureLoadArtifact;
-
-  /// No description provided for @ocFeatureShareArtifact.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享／保存到文件'**
-  String get ocFeatureShareArtifact;
 
   /// No description provided for @ocApiQuota.
   ///
@@ -2399,7 +2117,7 @@ abstract class L10n {
   /// No description provided for @ocReceivedFileNote.
   ///
   /// In zh, this message translates to:
-  /// **'先下载附件，再预览、在 iOS 保存到“文件”的 Claw-Go 目录，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若 IPA 被命名为 ZIP，请手动改回 .ipa。'**
+  /// **'先下载附件，再预览、保存到本机，或使用系统分享菜单。最多 100 MB；不自动安装或解压。文件名遵循 Gateway 返回值，若安装包被命名为 ZIP，请手动改回原来的扩展名。'**
   String get ocReceivedFileNote;
 
   /// No description provided for @ocReceivedFileFailed.
@@ -2768,24 +2486,6 @@ abstract class L10n {
   /// **'{steps} 步 · {tools} 次工具调用'**
   String ocDetailsStepCount(int steps, int tools);
 
-  /// No description provided for @phoneDecisionContinued.
-  ///
-  /// In zh, this message translates to:
-  /// **'你点了继续'**
-  String get phoneDecisionContinued;
-
-  /// No description provided for @phoneDecisionDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'已执行'**
-  String get phoneDecisionDone;
-
-  /// No description provided for @phoneDecisionTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'超时'**
-  String get phoneDecisionTimeout;
-
   /// No description provided for @phoneAccentMist.
   ///
   /// In zh, this message translates to:
@@ -2828,102 +2528,6 @@ abstract class L10n {
   /// **'自定义'**
   String get phoneAccentCustom;
 
-  /// No description provided for @remoteDshMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'实例管理'**
-  String get remoteDshMode;
-
-  /// No description provided for @remoteManaged.
-  ///
-  /// In zh, this message translates to:
-  /// **'托管启动'**
-  String get remoteManaged;
-
-  /// No description provided for @remoteAttachOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'只连接'**
-  String get remoteAttachOnly;
-
-  /// No description provided for @remoteManagedHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。'**
-  String get remoteManagedHelp;
-
-  /// No description provided for @remoteAttachOnlyHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。'**
-  String get remoteAttachOnlyHelp;
-
-  /// No description provided for @remoteDshPort.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 端口'**
-  String get remoteDshPort;
-
-  /// No description provided for @remoteDshToken.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH 登录令牌'**
-  String get remoteDshToken;
-
-  /// No description provided for @remoteDshTokenHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'填入既有实例启动链接中的 token，仅存于本机安全存储。'**
-  String get remoteDshTokenHelp;
-
-  /// No description provided for @remoteAttachWorkingDirectoryHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。'**
-  String get remoteAttachWorkingDirectoryHelp;
-
-  /// No description provided for @remoteSshCompression.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 压缩'**
-  String get remoteSshCompression;
-
-  /// No description provided for @remoteSshCompressionHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。'**
-  String get remoteSshCompressionHelp;
-
-  /// No description provided for @remoteRestartManaged.
-  ///
-  /// In zh, this message translates to:
-  /// **'重启托管 DSH'**
-  String get remoteRestartManaged;
-
-  /// No description provided for @remoteRestartManagedWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。'**
-  String get remoteRestartManagedWarning;
-
-  /// No description provided for @remoteErrSharedInstance.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。'**
-  String get remoteErrSharedInstance;
-
-  /// No description provided for @remoteErrAttachSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'请填写有效的远端 DSH 端口和登录令牌'**
-  String get remoteErrAttachSettings;
-
-  /// No description provided for @remoteDshAttached.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接既有 DSH'**
-  String get remoteDshAttached;
-
   /// No description provided for @remoteStepConnect.
   ///
   /// In zh, this message translates to:
@@ -2939,7 +2543,7 @@ abstract class L10n {
   /// No description provided for @remoteStepStartDsh.
   ///
   /// In zh, this message translates to:
-  /// **'启动 DSH'**
+  /// **'启动远端服务'**
   String get remoteStepStartDsh;
 
   /// No description provided for @remoteStepTunnel.
@@ -2971,162 +2575,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'重新连接中 · 第 {count} 次'**
   String remoteReconnectAttempt(int count);
-
-  /// No description provided for @remoteBootstrapReusePort.
-  ///
-  /// In zh, this message translates to:
-  /// **'复用已在运行的 DSH（端口 {port}）'**
-  String remoteBootstrapReusePort(int port);
-
-  /// No description provided for @remoteBootstrapStarting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在远端启动 DSH…'**
-  String get remoteBootstrapStarting;
-
-  /// No description provided for @remoteErrCommandNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端找不到「{command}」'**
-  String remoteErrCommandNotFound(String command);
-
-  /// No description provided for @remoteErrDshMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机未安装 dsh，请安装后重试，或在启动命令填完整路径'**
-  String get remoteErrDshMissing;
-
-  /// No description provided for @remoteStartCommandExample.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web'**
-  String get remoteStartCommandExample;
-
-  /// No description provided for @remoteErrDshStartTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 启动超时'**
-  String get remoteErrDshStartTimeout;
-
-  /// No description provided for @remoteErrDshExited.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 启动后立即退出'**
-  String get remoteErrDshExited;
-
-  /// No description provided for @remoteErrDshStart.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能在远端启动 DSH'**
-  String get remoteErrDshStart;
-
-  /// No description provided for @remoteExitCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出码 {code}'**
-  String remoteExitCode(int code);
-
-  /// No description provided for @remoteErrNoShell.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机上没有 sh，只支持 Linux 和 macOS'**
-  String get remoteErrNoShell;
-
-  /// No description provided for @remoteErrFingerprintChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机指纹和上次不一致，已断开'**
-  String get remoteErrFingerprintChanged;
-
-  /// No description provided for @remoteErrFingerprintUnconfirmed.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有确认主机指纹'**
-  String get remoteErrFingerprintUnconfirmed;
-
-  /// No description provided for @remoteHostTrustCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已取消信任主机'**
-  String get remoteHostTrustCancelled;
-
-  /// No description provided for @remoteCheckingDsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查远端的 DSH…'**
-  String get remoteCheckingDsh;
-
-  /// No description provided for @remoteErrDshPort.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 端口连不上'**
-  String get remoteErrDshPort;
-
-  /// No description provided for @remoteDshReused.
-  ///
-  /// In zh, this message translates to:
-  /// **'复用了远端已在运行的 DSH'**
-  String get remoteDshReused;
-
-  /// No description provided for @remoteDshStarted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已在远端启动 DSH'**
-  String get remoteDshStarted;
-
-  /// No description provided for @remoteErrDshTokenRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例'**
-  String get remoteErrDshTokenRejected;
-
-  /// No description provided for @remoteErrDshSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能登录远端 DSH'**
-  String get remoteErrDshSignIn;
-
-  /// No description provided for @remoteErrDshTunnel.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能通过隧道连接 DSH'**
-  String get remoteErrDshTunnel;
-
-  /// No description provided for @remoteErrDshSignInExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 登录已失效'**
-  String get remoteErrDshSignInExpired;
-
-  /// No description provided for @remoteErrDshStopped.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 DSH 已停止运行'**
-  String get remoteErrDshStopped;
-
-  /// No description provided for @remoteErrSshDisconnected.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接已断开'**
-  String get remoteErrSshDisconnected;
-
-  /// No description provided for @remoteErrSshUnresponsive.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接没有响应'**
-  String get remoteErrSshUnresponsive;
-
-  /// No description provided for @remoteRetryCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'已重试 {count} 次'**
-  String remoteRetryCount(int count);
-
-  /// No description provided for @remoteErrSshNetworkChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'网络变化后 SSH 连接已断开'**
-  String get remoteErrSshNetworkChanged;
 
   /// No description provided for @remoteErrPasswordMissing.
   ///
@@ -3353,7 +2801,7 @@ abstract class L10n {
   /// No description provided for @remoteDeleteHostBody.
   ///
   /// In zh, this message translates to:
-  /// **'将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。'**
+  /// **'将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Gateway 和对话不受影响。'**
   String get remoteDeleteHostBody;
 
   /// No description provided for @remoteErrReadKey.
@@ -3383,7 +2831,7 @@ abstract class L10n {
   /// No description provided for @remoteSshHostIntro.
   ///
   /// In zh, this message translates to:
-  /// **'连接你电脑或服务器上的 DSH'**
+  /// **'通过 SSH 连接你的电脑或服务器'**
   String get remoteSshHostIntro;
 
   /// No description provided for @remoteHostBasicInfo.
@@ -3463,30 +2911,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'私钥密码（可选）'**
   String get remotePrivateKeyPassword;
-
-  /// No description provided for @remoteStartCommand.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动命令'**
-  String get remoteStartCommand;
-
-  /// No description provided for @remoteStartCommandHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'用 nvm 安装的可以填完整路径'**
-  String get remoteStartCommandHelp;
-
-  /// No description provided for @remoteWorkingDirectory.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作目录（可选）'**
-  String get remoteWorkingDirectory;
-
-  /// No description provided for @remoteWorkingDirectoryHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话默认在这里，支持 ~/'**
-  String get remoteWorkingDirectoryHelp;
 
   /// No description provided for @remoteHostFingerprint.
   ///
@@ -3584,23 +3008,11 @@ abstract class L10n {
   /// **'管理工作区'**
   String get remoteWorkspaceManage;
 
-  /// No description provided for @remoteHostKeyMismatchDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：{saved}\n这次收到：{received}（{type}）'**
-  String remoteHostKeyMismatchDetail(String saved, String received, String type);
-
   /// No description provided for @remoteHostKeyVerifyCommand.
   ///
   /// In zh, this message translates to:
   /// **'在主机运行 {command} 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。'**
   String remoteHostKeyVerifyCommand(String command);
-
-  /// No description provided for @remoteSshInstallCommand.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没装 DSH？在主机上运行 {command}'**
-  String remoteSshInstallCommand(String command);
 
   /// No description provided for @remoteErrorDetail.
   ///
@@ -3671,7 +3083,7 @@ abstract class L10n {
   /// No description provided for @remoteAboutAttribution.
   ///
   /// In zh, this message translates to:
-  /// **'Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 DeepSeek 官方产品。'**
+  /// **'Claw-Go 基于 ccch1mneyyy 的 DSH Go 修改而来。应用代码以 AGPL-3.0 授权；第三方代码、名称与素材仍遵循各自的许可及使用条款。本项目不是 OpenClaw、DSH Go 或 DeepSeek 的官方产品。'**
   String get remoteAboutAttribution;
 
   /// No description provided for @remoteAboutLinkFailed.
@@ -3806,12 +3218,6 @@ abstract class L10n {
   /// **'语音通话'**
   String get speechCallTile;
 
-  /// No description provided for @stateAppDisclaimer.
-  ///
-  /// In zh, this message translates to:
-  /// **'基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用'**
-  String get stateAppDisclaimer;
-
   /// No description provided for @statePrivateKeyTooLarge.
   ///
   /// In zh, this message translates to:
@@ -3841,24 +3247,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'待回答'**
   String get stateQuestionPending;
-
-  /// No description provided for @stateTileDuotone.
-  ///
-  /// In zh, this message translates to:
-  /// **'扁平双色'**
-  String get stateTileDuotone;
-
-  /// No description provided for @stateTileGeometric.
-  ///
-  /// In zh, this message translates to:
-  /// **'极简几何'**
-  String get stateTileGeometric;
-
-  /// No description provided for @stateTileGlassy.
-  ///
-  /// In zh, this message translates to:
-  /// **'玻璃渐变'**
-  String get stateTileGlassy;
 
   /// No description provided for @stateUiNative.
   ///
@@ -3902,108 +3290,6 @@ abstract class L10n {
   /// **'网页'**
   String get stateUiWeb;
 
-  /// No description provided for @appSlogan.
-  ///
-  /// In zh, this message translates to:
-  /// **'随时随刻，想go就Go！'**
-  String get appSlogan;
-
-  /// No description provided for @systemActionsOpenedUi.
-  ///
-  /// In zh, this message translates to:
-  /// **'已打开界面'**
-  String get systemActionsOpenedUi;
-
-  /// No description provided for @systemActionsResultUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'结果未知'**
-  String get systemActionsResultUnknown;
-
-  /// No description provided for @systemActionsNotSupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'不支持'**
-  String get systemActionsNotSupported;
-
-  /// No description provided for @systemActionsNotRun.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有执行'**
-  String get systemActionsNotRun;
-
-  /// No description provided for @systemActionsResultOpened.
-  ///
-  /// In zh, this message translates to:
-  /// **'已打开界面，但无法确认后续是否办完。'**
-  String get systemActionsResultOpened;
-
-  /// No description provided for @systemActionsResultContinued.
-  ///
-  /// In zh, this message translates to:
-  /// **'你点了「继续」——仅表示你已确认，不代表其他应用里的步骤已完成。'**
-  String get systemActionsResultContinued;
-
-  /// No description provided for @systemActionsResultNotified.
-  ///
-  /// In zh, this message translates to:
-  /// **'通知已发出，不确定你有没有看到。'**
-  String get systemActionsResultNotified;
-
-  /// No description provided for @systemActionsResultReminder.
-  ///
-  /// In zh, this message translates to:
-  /// **'已交给系统提醒，到点由系统触发，不会唤醒引擎。'**
-  String get systemActionsResultReminder;
-
-  /// No description provided for @systemActionsResultClipboard.
-  ///
-  /// In zh, this message translates to:
-  /// **'文字已写入剪贴板。'**
-  String get systemActionsResultClipboard;
-
-  /// No description provided for @systemActionsResultUnknownDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'调用可能已发出但结果未知。不会自动重试，请自行确认实际状态。'**
-  String get systemActionsResultUnknownDetail;
-
-  /// No description provided for @systemActionsResultUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'鸿蒙版不支持这个动作，没有执行。'**
-  String get systemActionsResultUnsupported;
-
-  /// No description provided for @systemActionsResultOffScreen.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH Go 不在屏幕上，没有执行。'**
-  String get systemActionsResultOffScreen;
-
-  /// No description provided for @systemActionsResultUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。'**
-  String get systemActionsResultUnavailable;
-
-  /// No description provided for @systemActionsResultStopped.
-  ///
-  /// In zh, this message translates to:
-  /// **'已停止。'**
-  String get systemActionsResultStopped;
-
-  /// No description provided for @systemActionsResultTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'等待超时，没有结果。'**
-  String get systemActionsResultTimeout;
-
-  /// No description provided for @systemActionsResultNotRun.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有执行。'**
-  String get systemActionsResultNotRun;
-
   /// No description provided for @viewArtifactImageFailed.
   ///
   /// In zh, this message translates to:
@@ -4033,6 +3319,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'开源许可'**
   String get ocLicenses;
+
+  /// No description provided for @ocReceivedFileDownloads.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存到 Download/Claw-Go'**
+  String get ocReceivedFileDownloads;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
