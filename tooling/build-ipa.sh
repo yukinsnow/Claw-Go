@@ -17,6 +17,8 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$OUT" "$STAGE/Payload"
 cp -R build/ios/iphoneos/Runner.app "$STAGE/Payload/"
+# Debug symbols name folders on the build machine.
+strip -S -x "$STAGE/Payload/Runner.app/Runner" "$STAGE/Payload/Runner.app/PlugIns/ClawLive.appex/ClawLive" 2>/dev/null
 rm -f "$OUT/$IPA"
 (cd "$STAGE" && zip -qry "$OUT/$IPA" Payload)
 python3 - "$OUT/$IPA" "$NAME" "$BUILD" <<'PY'
