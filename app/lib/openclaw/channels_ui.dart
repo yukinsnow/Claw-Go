@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/common/app_sheet.dart';
+import '../ui/common/select_field.dart';
 import 'channels.dart';
 import 'controller.dart';
 
@@ -116,29 +117,15 @@ class _ChannelsSheetState extends State<_ChannelsSheet> {
                     ),
                   if (!sshOnly) ...[
                     const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      key: ValueKey(('channel-mode', c.address, c.channelMode, channels.length)),
-                      initialValue: channels.contains(c.channelMode) ? c.channelMode : 'auto',
-                      decoration: InputDecoration(labelText: l.ocChannelsMode),
-                      items: [
-                        DropdownMenuItem(
-                          value: 'auto',
-                          child: Text(l.ocChannelsAuto, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        ),
-                        for (final url in channels)
-                          DropdownMenuItem(
-                            value: url,
-                            child: Text(
-                              '${l.ocChannelsFixed} ${Uri.tryParse(url)?.host ?? url}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
+                    SelectField<String>(
+                      key: const ValueKey('channel-mode'),
+                      label: l.ocChannelsMode,
+                      value: channels.contains(c.channelMode) ? c.channelMode : 'auto',
+                      options: [
+                        ('auto', l.ocChannelsAuto),
+                        for (final url in channels) (url, '${l.ocChannelsFixed} ${Uri.tryParse(url)?.host ?? url}'),
                       ],
-                      onChanged: (value) {
-                        if (value != null) c.setChannelMode(value);
-                      },
+                      onChanged: c.setChannelMode,
                     ),
                     const SizedBox(height: 12),
                     Row(

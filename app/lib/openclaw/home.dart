@@ -16,6 +16,7 @@ import '../ui/chat/widgets/user_bubble.dart';
 import '../ui/shell/drawer/session_tile.dart';
 import '../ui/shell/page_frame.dart';
 import '../ui/common/status_dot.dart';
+import '../ui/common/select_field.dart';
 import '../ui/common/typing_indicator.dart';
 import 'controller.dart';
 import '../ui/chat/widgets/thinking_pill.dart';
@@ -238,16 +239,14 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
                       decoration: InputDecoration(labelText: l.ocToken),
                     ),
                     const SizedBox(height: 16),
-                    DropdownButtonFormField<String>(
-                      key: ValueKey(selectedSsh),
-                      initialValue: selectedSsh ?? '',
-                      decoration: InputDecoration(labelText: l.ocTransport),
-                      items: [
-                        DropdownMenuItem(value: '', child: Text(l.ocDirect)),
-                        for (final h in container.read(hostsProvider).ssh)
-                          DropdownMenuItem(value: h.id, child: Text('SSH · ${h.name}')),
+                    SelectField<String>(
+                      label: l.ocTransport,
+                      value: selectedSsh ?? '',
+                      options: [
+                        ('', l.ocDirect),
+                        for (final h in container.read(hostsProvider).ssh) (h.id, 'SSH · ${h.name}'),
                       ],
-                      onChanged: (value) => update(() => selectedSsh = value == '' ? null : value),
+                      onChanged: (value) => update(() => selectedSsh = value.isEmpty ? null : value),
                     ),
                     TextButton.icon(
                       icon: const Icon(AppIcons.add),
@@ -651,21 +650,17 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
       SessionSearchBar(onClose: closeSidebar, onSearch: searchSessions),
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 16, 8),
-        child: DropdownButtonFormField<String>(
-          key: ValueKey(c.selectedAgent),
-          initialValue: c.selectedAgent,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l.ocFeatureConfiguredAgents, isDense: true),
-          items: [
-            for (final agent in c.agents)
-              DropdownMenuItem<String>(
-                value: agent['id'] as String,
-                child: Text((agent['name'] ?? agent['id']).toString()),
-              ),
+        child: SelectField<String>(
+          key: const ValueKey('agent-select'),
+          label: l.ocFeatureConfiguredAgents,
+          dense: true,
+          value: c.selectedAgent ?? 'main',
+          options: [
+            for (final agent in c.agents) (agent['id'] as String, '${agent['name'] ?? agent['id']}'),
             if (!c.agents.any((agent) => agent['id'] == c.selectedAgent))
-              DropdownMenuItem<String>(value: c.selectedAgent ?? 'main', child: Text(c.selectedAgent ?? 'main')),
+              (c.selectedAgent ?? 'main', c.selectedAgent ?? 'main'),
           ],
-          onChanged: c.agents.length < 2 ? null : (id) => c.selectAgent(id),
+          onChanged: c.agents.length < 2 ? null : c.selectAgent,
         ),
       ),
       Padding(
