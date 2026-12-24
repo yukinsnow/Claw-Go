@@ -3,7 +3,7 @@
 <p align="center">An iOS and Android client for your own <a href="https://github.com/openclaw/openclaw">OpenClaw</a> Gateway.</p>
 <p align="center"><a href="README.md">中文</a> · English</p>
 
-> Forked from [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) (DSH Go 1.9.0, AGPL-3.0). The interface grew out of DSH Go; Claw-Go drops the DSH engine and talks only to OpenClaw. This is a community project, not an official OpenClaw or DSH Go app.
+> Based on [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 1.9.0 by ccch1mneyyy (AGPL-3.0), with modifications. Most of the chat interface and themes come from DSH Go; Claw-Go removes the DSH engine and adds the OpenClaw connection, conversations, multiple routes and caching. This is a community project, not an official OpenClaw or DSH Go app.
 
 <p>
 <img src="docs/images/en-1-cover.png" width="32%" alt="OpenClaw, in your pocket">

@@ -3,7 +3,7 @@
 <p align="center">iOS 和 Android 客户端，连接你自己的 <a href="https://github.com/openclaw/openclaw">OpenClaw</a> Gateway。</p>
 <p align="center">中文 · <a href="README.en.md">English</a></p>
 
-> Fork 自 [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)（DSH Go 1.9.0，AGPL-3.0）。界面底子来自 DSH Go；Claw-Go 去掉了 DSH 引擎，改为只连接 OpenClaw。这是社区项目，不是 OpenClaw 或 DSH Go 的官方应用。
+> 基于 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 1.9.0 修改（作者 ccch1mneyyy，AGPL-3.0）。聊天界面和主题大部分沿用 DSH Go；Claw-Go 去掉了 DSH 引擎，新写了 OpenClaw 连接、会话、多线路和缓存。这是社区项目，不是 OpenClaw 或 DSH Go 的官方应用。
 
 <p>
 <img src="docs/images/zh-1-cover.png" width="32%" alt="把 OpenClaw 装进口袋">
