@@ -24,7 +24,8 @@ jobs:
         working-directory: app
   ipa:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-15
+    # The ARM pool often has no capacity; Xcode cross-compiles for the phone either way.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select --switch /Applications/Xcode_26.3.app
