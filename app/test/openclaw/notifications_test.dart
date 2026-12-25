@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:claw_go/openclaw/notifications.dart';
-import 'package:claw_go/openclaw/notification_settings.dart';
-import 'package:claw_go/openclaw/remote_theme.dart';
 import 'package:claw_go/l10n/l10n.dart';
+import 'package:claw_go/openclaw/notification_settings.dart';
+import 'package:claw_go/openclaw/notifications.dart';
+import 'package:claw_go/openclaw/remote_theme.dart';
 import 'package:claw_go/ui/settings/settings_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

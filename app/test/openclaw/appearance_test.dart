@@ -1,18 +1,16 @@
-import 'dart:io';
 import 'dart:async';
-
-import 'package:claw_go/state/settings_state.dart';
-
+import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/rendering.dart';
 import 'package:claw_go/main.dart';
 import 'package:claw_go/openclaw/appearance_settings.dart';
 import 'package:claw_go/openclaw/home.dart';
 import 'package:claw_go/openclaw/remote_theme.dart';
+import 'package:claw_go/state/settings_state.dart';
 import 'package:claw_go/ui/chat/composer.dart';
 import 'package:claw_go/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

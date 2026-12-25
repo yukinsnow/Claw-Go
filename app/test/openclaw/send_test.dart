@@ -3,31 +3,30 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as drawing;
 
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:claw_go/state/settings_state.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:claw_go/ui/chat/composer.dart';
-
-import 'package:claw_go/openclaw/controller.dart';
-import 'package:claw_go/state/offline_snapshot.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:claw_go/l10n/l10n.dart';
+import 'package:claw_go/openclaw/attachments.dart';
+import 'package:claw_go/openclaw/controller.dart';
 import 'package:claw_go/openclaw/home.dart';
 import 'package:claw_go/openclaw/images.dart';
-import 'package:claw_go/openclaw/attachments.dart';
+import 'package:claw_go/state/offline_snapshot.dart';
+import 'package:claw_go/state/settings_state.dart';
+import 'package:claw_go/ui/chat/composer.dart';
 import 'package:claw_go/ui/chat/image_viewer.dart' show ImageViewerPage;
+import 'package:claw_go/ui/chat/render/markdown_body.dart';
 import 'package:claw_go/ui/chat/widgets/image_gallery.dart' show ZoomableImage;
 import 'package:claw_go/ui/chat/widgets/tool_row.dart';
-import 'package:claw_go/ui/theme/theme.dart';
-import 'package:claw_go/ui/chat/render/markdown_body.dart';
 import 'package:claw_go/ui/chat/widgets/user_bubble.dart';
+import 'package:claw_go/ui/theme/theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gpt_markdown/gpt_markdown.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:openclaw_client/openclaw_client.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
 

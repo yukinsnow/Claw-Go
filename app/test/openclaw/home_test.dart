@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:claw_go/main.dart';
 import 'package:claw_go/openclaw/home.dart';
-import 'package:claw_go/ui/theme/app_icons.dart';
 import 'package:claw_go/ui/chat/composer.dart';
 import 'package:claw_go/ui/chat/widgets/user_bubble.dart';
 import 'package:claw_go/ui/remote/remote_screen.dart';
-import 'package:claw_go/ui/shell/sessions_drawer.dart';
 import 'package:claw_go/ui/shell/session_search_page.dart';
+import 'package:claw_go/ui/shell/sessions_drawer.dart';
+import 'package:claw_go/ui/theme/app_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

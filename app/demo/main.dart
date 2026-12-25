@@ -22,6 +22,7 @@ import 'package:claw_go/state/offline_snapshot.dart';
 import 'package:claw_go/state/settings_state.dart';
 import 'package:claw_go/state/appearance_state.dart';
 import 'package:claw_go/themes/theme_pack.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -413,6 +414,18 @@ Future<void> _open() async {
   switch (scene) {
     case 'drawer':
       home!.scaffoldKey.currentState!.openDrawer();
+    case 'agents':
+      home!.scaffoldKey.currentState!.openDrawer();
+      await Future<void>.delayed(const Duration(seconds: 1));
+      Element? field;
+      void find(Element e) => e.widget.key == const ValueKey('agent-select') ? field = e : e.visitChildren(find);
+      if (!home!.mounted) return;
+      home!.context.visitChildElements(find);
+      final box = field!.renderObject! as RenderBox;
+      final at = box.localToGlobal(box.size.center(Offset.zero));
+      GestureBinding.instance
+        ..handlePointerEvent(PointerDownEvent(pointer: 99, position: at))
+        ..handlePointerEvent(PointerUpEvent(pointer: 99, position: at));
     case 'channels':
       if (context.mounted) unawaited(showGatewayChannels(home!.context, controller));
     case 'model':

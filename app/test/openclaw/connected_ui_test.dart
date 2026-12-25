@@ -8,7 +8,7 @@ import 'package:claw_go/openclaw/home.dart';
 import 'package:claw_go/ui/chat/chat_header.dart';
 import 'package:claw_go/ui/shell/session_search_page.dart';
 import 'package:claw_go/ui/shell/sessions_drawer.dart';
-import 'package:claw_go/ui/theme/app_theme.dart';
+import 'package:claw_go/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -118,6 +118,12 @@ void main() {
       expect(find.byType(DrawerBrandHeader), findsOneWidget);
       expect(find.byType(NewChatButton), findsOneWidget);
       expect(find.byType(SessionSearchBar), findsOneWidget);
+      final search = tester.getRect(
+        find.descendant(of: find.byType(SessionSearchBar), matching: find.byType(GlassSurface)),
+      );
+      final agent = tester.getRect(find.byKey(const ValueKey('agent-select')));
+      expect(agent.size, search.size, reason: 'the agent picker is the search bar\'s twin');
+      expect(agent.left, search.left);
       expect(find.byType(IdentityBar), findsOneWidget);
       expect(find.byType(SessionDrawerSurface), findsOneWidget);
       expect(tester.getSize(find.byType(SessionDrawerSurface)).width, 320);

@@ -649,11 +649,11 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
       ),
       SessionSearchBar(onClose: closeSidebar, onSearch: searchSessions),
       Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 16, 8),
-        child: SelectField<String>(
+        padding: const EdgeInsets.fromLTRB(10, 2, 10, 6),
+        child: SelectField<String>.pill(
           key: const ValueKey('agent-select'),
           label: l.ocFeatureConfiguredAgents,
-          dense: true,
+          icon: AppIcons.bot,
           value: c.selectedAgent ?? 'main',
           options: [
             for (final agent in c.agents) (agent['id'] as String, '${agent['name'] ?? agent['id']}'),

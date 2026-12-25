@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_icons.dart';
+import '../theme/theme.dart';
 
 /// A labelled field that opens a menu exactly as wide as itself. (Material's
 /// dropdown menu is wider than its field, enough to hang out of the drawer.)
@@ -11,7 +12,17 @@ class SelectField<T> extends StatefulWidget {
     required this.value,
     required this.options,
     required this.onChanged,
-    this.dense = false,
+  }) : icon = null;
+
+  /// The same size and shape as the search bar, for a row of its own among pills. [icon] stands in
+  /// for the label, which screen readers still get.
+  const SelectField.pill({
+    super.key,
+    required this.label,
+    required IconData this.icon,
+    required this.value,
+    required this.options,
+    required this.onChanged,
   });
 
   final String label;
@@ -20,7 +31,7 @@ class SelectField<T> extends StatefulWidget {
 
   /// Null: shown, but it doesn't open.
   final ValueChanged<T>? onChanged;
-  final bool dense;
+  final IconData? icon;
 
   @override
   State<SelectField<T>> createState() => _SelectFieldState<T>();
@@ -77,19 +88,56 @@ class _SelectFieldState<T> extends State<SelectField<T>> {
         button: true,
         enabled: enabled,
         expanded: menu.isOpen,
-        child: InkWell(
-          onTap: enabled ? _toggle : null,
-          borderRadius: BorderRadius.circular(12),
-          child: InputDecorator(
-            isFocused: menu.isOpen,
-            decoration: InputDecoration(
-              labelText: widget.label,
-              isDense: widget.dense,
-              enabled: enabled,
-              suffixIcon: Icon(AppIcons.dropdown, size: 18, color: scheme.onSurfaceVariant),
-              suffixIconConstraints: const BoxConstraints(minWidth: 44),
-            ),
-            child: Text(shown, maxLines: 1, overflow: TextOverflow.ellipsis, style: text),
+        child: widget.icon != null
+            ? _pill(context, shown)
+            : InkWell(
+                onTap: enabled ? _toggle : null,
+                borderRadius: BorderRadius.circular(12),
+                child: InputDecorator(
+                  isFocused: menu.isOpen,
+                  decoration: InputDecoration(
+                    labelText: widget.label,
+                    enabled: enabled,
+                    suffixIcon: Icon(AppIcons.dropdown, size: 18, color: scheme.onSurfaceVariant),
+                    suffixIconConstraints: const BoxConstraints(minWidth: 44),
+                  ),
+                  child: Text(shown, maxLines: 1, overflow: TextOverflow.ellipsis, style: text),
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _pill(BuildContext context, String shown) {
+    final theme = Theme.of(context);
+    final muted = DshColors.of(context).textTertiary;
+    final onTap = widget.onChanged == null ? null : _toggle;
+    return Semantics(
+      label: widget.label,
+      value: shown,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GlassSurface(
+        tier: GlassTier.pill,
+        stadium: true,
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Row(
+            children: [
+              Icon(widget.icon, size: 20, color: muted),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  shown,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface),
+                ),
+              ),
+              if (onTap != null) Icon(AppIcons.dropdown, size: 18, color: muted),
+            ],
           ),
         ),
       ),
