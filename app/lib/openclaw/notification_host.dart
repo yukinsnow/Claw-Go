@@ -47,6 +47,7 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
     for (final c in _gateways.keys.where((c) => c.connected)) {
+      unawaited(c.approvals.refresh());
       unawaited(c.guard(c.refreshSessions));
     }
     _live(force: true);

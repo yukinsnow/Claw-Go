@@ -19,6 +19,7 @@
 ## Features
 
 - **Watch it work**: thinking, tool calls and code edits appear live. Queue a message, steer the run or interrupt it.
+- **Approve from your phone**: when a command, a plugin action or a change to OpenClaw needs your say, the app shows it in full for you to allow or deny.
 - **Several routes, fastest first**: give one Gateway several addresses. Claw-Go measures them together before connecting, uses the fastest and moves to the next if one fails.
 - **Many conversations**: sorted by agent and group, with running, unread and done marked. Reopening the app returns to the last one.
 - **Multiple hosts and SSH**: save several Gateways, or reach one that only listens locally through an SSH tunnel.
@@ -42,6 +43,10 @@ You need an OpenClaw Gateway you can reach. Claw-Go is not in the app stores.
 3. On the first connection, approve the device in OpenClaw, then connect again.
 
 To add a backup route, open **Access channels** in the connection settings. Only add addresses you trust that reach the same Gateway: connecting sends this device's credentials to the chosen channel.
+
+### Changing OpenClaw itself
+
+To let an agent change OpenClaw’s settings or plugins, or restart the Gateway, from your phone, turn on **Administrator access** under Settings › Access, then approve the device once under **Devices** in the web console. It is off by default: with it on, this phone can do as much as the web console.
 
 ## Build it yourself
 

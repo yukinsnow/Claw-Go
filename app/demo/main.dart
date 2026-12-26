@@ -241,6 +241,8 @@ class DemoGateway extends GatewayClient {
           ],
           'sectionOrder': [for (final n in names) 'category:$n'],
         };
+      case 'approval.get':
+        throw GatewayException('INVALID_REQUEST', 'approval not found');
       case 'agents.list':
         return {
           'agents': [
@@ -426,6 +428,23 @@ Future<void> _open() async {
       GestureBinding.instance
         ..handlePointerEvent(PointerDownEvent(pointer: 99, position: at))
         ..handlePointerEvent(PointerUpEvent(pointer: 99, position: at));
+    case 'approve' || 'approve-exec':
+      final exec = scene == 'approve-exec', family = exec ? 'exec' : 'openclaw';
+      gateway.emit('$family.approval.requested', {
+        'id': 'demo',
+        'createdAtMs': DemoGateway._now,
+        'expiresAtMs': DateTime.now().millisecondsSinceEpoch + 598000,
+        'request': {
+          'agentId': 'main',
+          'sessionKey': 'agent:main:tests',
+          'allowedDecisions': ['allow-once', if (exec) 'allow-always', 'deny'],
+          'command': 'git push origin main',
+          'description': t(
+            'set config agents.defaults.model.primary to "claude-opus-5-6"\n\n之后新建的对话会默认使用这个模型。',
+            'set config agents.defaults.model.primary to "claude-opus-5-6"\n\nNew chats will use this model by default.',
+          ),
+        },
+      });
     case 'channels':
       if (context.mounted) unawaited(showGatewayChannels(home!.context, controller));
     case 'model':

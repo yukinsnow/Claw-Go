@@ -1729,4 +1729,80 @@ class L10nZh extends L10n {
 
   @override
   String get ocReceivedFileDownloads => '保存到 Download/Claw-Go';
+
+  @override
+  String get ocApprovalExec => '允许执行这条命令？';
+
+  @override
+  String get ocApprovalPlugin => '允许这个插件操作？';
+
+  @override
+  String get ocApprovalSystem => '允许修改 OpenClaw？';
+
+  @override
+  String ocApprovalExpires(String time) {
+    return '$time 后过期';
+  }
+
+  @override
+  String ocApprovalMore(int count) {
+    return '还有 $count 项';
+  }
+
+  @override
+  String get ocApprovalDeny => '拒绝';
+
+  @override
+  String get ocApprovalAllowOnce => '允许这一次';
+
+  @override
+  String get ocApprovalAllowAlways => '以后都允许，不再询问';
+
+  @override
+  String ocApprovalWaiting(int count) {
+    return '$count 项操作等你审批';
+  }
+
+  @override
+  String get ocApprovalReview => '查看';
+
+  @override
+  String get ocApprovalFailed => '没有提交成功，请重试。';
+
+  @override
+  String get ocApprovalSettled => '这项请求已经在别处处理或已过期。';
+
+  @override
+  String ocApprovalElsewhere(String place) {
+    return '这项操作要在别处同意：$place。这里只能拒绝。';
+  }
+
+  @override
+  String get ocAccess => '权限';
+
+  @override
+  String get ocAdmin => '管理员权限';
+
+  @override
+  String get ocAdminNote => '开启后，从这台手机发起的对话拥有所有者权限，和网页控制台一样，可以修改 OpenClaw 的配置和插件、重启网关。网关要求确认的操作会在这里弹出审批。';
+
+  @override
+  String get ocAdminWaiting => '等待在网关上批准';
+
+  @override
+  String get ocAdminOpen => '打开网页批准这台设备';
+
+  @override
+  String ocAdminRequest(String id) {
+    return '在「设备」页找到 Claw-Go，请求编号 $id';
+  }
+
+  @override
+  String get ocAdminAsk => '申请管理员权限？';
+
+  @override
+  String get ocAdminAskBody => '批准后，拿到这台手机并能打开 Claw-Go 的人，也能修改你的 OpenClaw。随时可以在这里关闭。\n\n接下来需要在网页控制台的「设备」页批准一次。';
+
+  @override
+  String get ocAdminAskConfirm => '申请';
 }

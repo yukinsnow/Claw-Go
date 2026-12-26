@@ -1808,4 +1808,88 @@ class L10nEn extends L10n {
 
   @override
   String get ocReceivedFileDownloads => 'Save to Download/Claw-Go';
+
+  @override
+  String get ocApprovalExec => 'Run this command?';
+
+  @override
+  String get ocApprovalPlugin => 'Allow this plugin action?';
+
+  @override
+  String get ocApprovalSystem => 'Allow this change to OpenClaw?';
+
+  @override
+  String ocApprovalExpires(String time) {
+    return 'Expires in $time';
+  }
+
+  @override
+  String ocApprovalMore(int count) {
+    return '$count more';
+  }
+
+  @override
+  String get ocApprovalDeny => 'Deny';
+
+  @override
+  String get ocApprovalAllowOnce => 'Allow once';
+
+  @override
+  String get ocApprovalAllowAlways => 'Always allow';
+
+  @override
+  String ocApprovalWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actions need your approval',
+      one: '1 action needs your approval',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ocApprovalReview => 'Review';
+
+  @override
+  String get ocApprovalFailed => 'That did not go through. Try again.';
+
+  @override
+  String get ocApprovalSettled => 'This request was already answered elsewhere or has expired.';
+
+  @override
+  String ocApprovalElsewhere(String place) {
+    return 'Approve this one elsewhere: $place. Here you can only deny it.';
+  }
+
+  @override
+  String get ocAccess => 'Access';
+
+  @override
+  String get ocAdmin => 'Administrator access';
+
+  @override
+  String get ocAdminNote =>
+      'With this on, chats started on this phone carry the owner’s authority, as in the web console: they can change OpenClaw’s settings and plugins and restart the Gateway. Anything the Gateway wants confirmed comes up here for approval.';
+
+  @override
+  String get ocAdminWaiting => 'Waiting for approval on the Gateway';
+
+  @override
+  String get ocAdminOpen => 'Approve this device in the web console';
+
+  @override
+  String ocAdminRequest(String id) {
+    return 'Find Claw-Go under Devices, request $id';
+  }
+
+  @override
+  String get ocAdminAsk => 'Ask for administrator access?';
+
+  @override
+  String get ocAdminAskBody =>
+      'Once approved, anyone who can open Claw-Go on this phone can change your OpenClaw too. You can turn it off here at any time.\n\nNext, approve it once under Devices in the web console.';
+
+  @override
+  String get ocAdminAskConfirm => 'Ask';
 }

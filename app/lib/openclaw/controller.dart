@@ -7,6 +7,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:openclaw_client/openclaw_client.dart';
 
 import '../state/offline_snapshot.dart';
+import 'admin_access.dart';
+import 'approvals.dart';
 import 'channels.dart';
 import 'image_blocks.dart';
 
@@ -41,6 +43,8 @@ class ClawController extends ChangeNotifier {
   Map<String, ChannelConfig> _channelConfigs = {};
   final Map<String, ChannelProbe?> channelProbes = {};
   String? connectedChannel;
+  late final approvals = ApprovalInbox(client, changed);
+  late final admin = AdminAccess(client, storage, _key('admin'), changed);
   ChannelProber channelProber = probeGatewayChannel;
   Duration channelCollectWait = const Duration(milliseconds: 90);
   Duration channelChooseWait = const Duration(milliseconds: 1200);
@@ -597,6 +601,7 @@ class ClawController extends ChangeNotifier {
     final savedChannels = await storage.read(key: _key('channels'));
     if (disposed || revision != _connectionRevision) return;
     _channelConfigs = decodeChannelStore(savedChannels);
+    await admin.load();
     sshId = _sessionSshId = savedSsh;
     address = savedAddress;
     token = savedToken;
@@ -785,6 +790,7 @@ class ClawController extends ChangeNotifier {
           if (!current()) return;
           transportAddress = null;
           connectedChannel = null;
+          approvals.clear();
           final candidates = channelCandidates;
           final order = candidates.length > 1
               ? await orderChannelCandidates(
@@ -810,7 +816,7 @@ class ClawController extends ChangeNotifier {
               return;
             }
             try {
-              await client.connect(transportAddress!, token, identity);
+              await admin.connect(transportAddress!, token, identity);
               connectedChannel = candidate;
               break;
             } catch (e) {
@@ -824,6 +830,7 @@ class ClawController extends ChangeNotifier {
           }
           if (!current() || connectedChannel == null) return;
           changed();
+          unawaited(approvals.refresh());
           await client.request('sessions.subscribe');
           if (!current()) return;
           await refreshSessions();
@@ -872,6 +879,17 @@ class ClawController extends ChangeNotifier {
     }
   }
 
+  /// Turns the owner's authority for this device on (once approved on the Gateway) or off.
+  Future<void> setAdmin(bool on) => guard(() async {
+    if (on) {
+      if (await admin.request()) await connect(address, token);
+    } else {
+      final had = admin.granted;
+      await admin.turnOff();
+      if (had) await connect(address, token);
+    }
+  });
+
   Future<void> removeHost() => _removal ??= _removeHost().whenComplete(() => _removal = null);
 
   Future<void> _removeHost() async {
@@ -893,7 +911,7 @@ class ClawController extends ChangeNotifier {
       ++_channelEpoch;
       busy = true;
       stage = 'storage';
-      for (final field in ['sshId', 'address', 'token', 'identity', 'ui', 'channels']) {
+      for (final field in ['sshId', 'address', 'token', 'identity', 'ui', 'channels', 'admin']) {
         final key = _key(field);
         // Direct profiles have no SSH item. Some Apple keychain queries for
         // an absent sync item can fail even though normal reads work.
@@ -1208,8 +1226,10 @@ class ClawController extends ChangeNotifier {
   }
 
   void _onEvent(Map<String, dynamic> frame) {
+    if (approvals.consume(frame)) return;
     final event = frame['event'];
     if (event == 'connection.closed') {
+      approvals.clear();
       connectedChannel = null;
       changed();
       return;
@@ -1349,6 +1369,7 @@ class ClawController extends ChangeNotifier {
   @override
   void dispose() {
     disposed = true;
+    approvals.dispose();
     unawaited(_events?.cancel());
     unawaited(client.dispose());
     unawaited(closeTransport?.call());

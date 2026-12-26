@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:openclaw_client/openclaw_client.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/theme/theme.dart';
@@ -16,6 +17,7 @@ import '../ui/chat/widgets/user_bubble.dart';
 import '../ui/shell/drawer/session_tile.dart';
 import '../ui/shell/page_frame.dart';
 import '../ui/common/status_dot.dart';
+import '../ui/common/app_dialog.dart';
 import '../ui/common/select_field.dart';
 import '../ui/common/typing_indicator.dart';
 import 'controller.dart';
@@ -27,6 +29,7 @@ import 'feature_data.dart' show GatewayFeatureScope;
 import 'usage.dart';
 import 'running_sessions.dart';
 import 'about_page.dart';
+import 'approvals_ui.dart';
 import 'appearance_settings.dart';
 import 'mascot_settings.dart';
 import 'mascot_stage.dart';
@@ -610,6 +613,30 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
                     ),
                   ],
                 ),
+                if (c.connected)
+                  SettingsSection(
+                    title: l.ocAccess,
+                    footer: Text(l.ocAdminNote),
+                    children: [
+                      SettingsSwitchTile(
+                        key: const ValueKey('gateway-admin'),
+                        icon: AppIcons.lock,
+                        title: l.ocAdmin,
+                        subtitle: c.admin.waiting ? l.ocAdminWaiting : null,
+                        value: c.admin.granted || c.admin.waiting,
+                        onChanged: (on) => setAdmin(pageContext, on),
+                      ),
+                      if (c.admin.waiting && c.sshId == null)
+                        SettingsTile(
+                          key: const ValueKey('gateway-admin-approve'),
+                          icon: AppIcons.openExternal,
+                          title: l.ocAdminOpen,
+                          subtitle: c.admin.requestId == null ? null : l.ocAdminRequest(c.admin.requestId!),
+                          onTap: () =>
+                              launchUrl(gatewayWebPage('settings/devices'), mode: LaunchMode.externalApplication),
+                        ),
+                    ],
+                  ),
                 SettingsSection(title: l.ocCacheSection, children: const [GatewayCacheSettingsTile()]),
                 const RemoteAppearanceSettings(),
                 SettingsSection(
@@ -1003,6 +1030,55 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
     );
   }
 
+  /// A page of the Gateway's own web console.
+  Uri gatewayWebPage(String page) {
+    final gateway = Uri.parse(c.connectedChannel ?? c.address);
+    final base = gateway.path.replaceAll(RegExp(r'/+$'), '');
+    return gateway.replace(scheme: gateway.scheme == 'ws' ? 'http' : 'https', path: '$base/$page');
+  }
+
+  Future<void> setAdmin(BuildContext context, bool on) async {
+    if (on) {
+      final l = context.l10n;
+      final sure = await showAppDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l.ocAdminAsk),
+          content: Text(l.ocAdminAskBody),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l.commonCancel)),
+            FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l.ocAdminAskConfirm)),
+          ],
+        ),
+      );
+      if (sure != true) return;
+    }
+    await c.setAdmin(on);
+  }
+
+  /// Requests already put in front of the person; dismissing one leaves it to the banner.
+  final _offered = <String>{};
+  bool _reviewing = false;
+
+  Future<void> reviewApprovals() async {
+    if (_reviewing) return;
+    _reviewing = true;
+    FocusManager.instance.primaryFocus?.unfocus();
+    try {
+      await showGatewayApprovals(context, c);
+    } finally {
+      _reviewing = false;
+      _offered.addAll(c.approvals.open.map((a) => a.id));
+    }
+  }
+
+  void _offerApprovals() {
+    if (!widget.active || _reviewing || c.approvals.open.every((a) => _offered.contains(a.id))) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.active && c.approvals.open.any((a) => !_offered.contains(a.id))) reviewApprovals();
+    });
+  }
+
   Future<void> sendOptions() => showModalBottomSheet<void>(
     context: context,
     builder: (ctx) => SafeArea(
@@ -1043,6 +1119,7 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
 
   @override
   Widget build(BuildContext context) {
+    _offerApprovals();
     final l = context.l10n;
     final key = c.sessionKey;
     final route = ModalRoute.of(context);
@@ -1166,6 +1243,8 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
                               ),
                             ),
                     ),
+                    if (c.approvals.open case final open when open.isNotEmpty)
+                      ApprovalBanner(count: open.length, onReview: reviewApprovals),
                     if (c.syncing || c.syncFailed)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),

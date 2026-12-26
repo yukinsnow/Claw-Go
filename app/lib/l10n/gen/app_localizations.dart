@@ -3325,6 +3325,138 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'保存到 Download/Claw-Go'**
   String get ocReceivedFileDownloads;
+
+  /// No description provided for @ocApprovalExec.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许执行这条命令？'**
+  String get ocApprovalExec;
+
+  /// No description provided for @ocApprovalPlugin.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许这个插件操作？'**
+  String get ocApprovalPlugin;
+
+  /// No description provided for @ocApprovalSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许修改 OpenClaw？'**
+  String get ocApprovalSystem;
+
+  /// No description provided for @ocApprovalExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time} 后过期'**
+  String ocApprovalExpires(String time);
+
+  /// No description provided for @ocApprovalMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'还有 {count} 项'**
+  String ocApprovalMore(int count);
+
+  /// No description provided for @ocApprovalDeny.
+  ///
+  /// In zh, this message translates to:
+  /// **'拒绝'**
+  String get ocApprovalDeny;
+
+  /// No description provided for @ocApprovalAllowOnce.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许这一次'**
+  String get ocApprovalAllowOnce;
+
+  /// No description provided for @ocApprovalAllowAlways.
+  ///
+  /// In zh, this message translates to:
+  /// **'以后都允许，不再询问'**
+  String get ocApprovalAllowAlways;
+
+  /// No description provided for @ocApprovalWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 项操作等你审批'**
+  String ocApprovalWaiting(int count);
+
+  /// No description provided for @ocApprovalReview.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看'**
+  String get ocApprovalReview;
+
+  /// No description provided for @ocApprovalFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有提交成功，请重试。'**
+  String get ocApprovalFailed;
+
+  /// No description provided for @ocApprovalSettled.
+  ///
+  /// In zh, this message translates to:
+  /// **'这项请求已经在别处处理或已过期。'**
+  String get ocApprovalSettled;
+
+  /// No description provided for @ocApprovalElsewhere.
+  ///
+  /// In zh, this message translates to:
+  /// **'这项操作要在别处同意：{place}。这里只能拒绝。'**
+  String ocApprovalElsewhere(String place);
+
+  /// No description provided for @ocAccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'权限'**
+  String get ocAccess;
+
+  /// No description provided for @ocAdmin.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理员权限'**
+  String get ocAdmin;
+
+  /// No description provided for @ocAdminNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启后，从这台手机发起的对话拥有所有者权限，和网页控制台一样，可以修改 OpenClaw 的配置和插件、重启网关。网关要求确认的操作会在这里弹出审批。'**
+  String get ocAdminNote;
+
+  /// No description provided for @ocAdminWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待在网关上批准'**
+  String get ocAdminWaiting;
+
+  /// No description provided for @ocAdminOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开网页批准这台设备'**
+  String get ocAdminOpen;
+
+  /// No description provided for @ocAdminRequest.
+  ///
+  /// In zh, this message translates to:
+  /// **'在「设备」页找到 Claw-Go，请求编号 {id}'**
+  String ocAdminRequest(String id);
+
+  /// No description provided for @ocAdminAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请管理员权限？'**
+  String get ocAdminAsk;
+
+  /// No description provided for @ocAdminAskBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'批准后，拿到这台手机并能打开 Claw-Go 的人，也能修改你的 OpenClaw。随时可以在这里关闭。\n\n接下来需要在网页控制台的「设备」页批准一次。'**
+  String get ocAdminAskBody;
+
+  /// No description provided for @ocAdminAskConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'申请'**
+  String get ocAdminAskConfirm;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

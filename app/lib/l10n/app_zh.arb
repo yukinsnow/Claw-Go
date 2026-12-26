@@ -926,5 +926,62 @@
   "ocMainChats": "主会话",
   "ocLanguage": "语言",
   "ocLicenses": "开源许可",
-  "ocReceivedFileDownloads": "保存到 Download/Claw-Go"
+  "ocReceivedFileDownloads": "保存到 Download/Claw-Go",
+  "ocApprovalExec": "允许执行这条命令？",
+  "ocApprovalPlugin": "允许这个插件操作？",
+  "ocApprovalSystem": "允许修改 OpenClaw？",
+  "ocApprovalExpires": "{time} 后过期",
+  "@ocApprovalExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ocApprovalMore": "还有 {count} 项",
+  "@ocApprovalMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocApprovalDeny": "拒绝",
+  "ocApprovalAllowOnce": "允许这一次",
+  "ocApprovalAllowAlways": "以后都允许，不再询问",
+  "ocApprovalWaiting": "{count} 项操作等你审批",
+  "@ocApprovalWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocApprovalReview": "查看",
+  "ocApprovalFailed": "没有提交成功，请重试。",
+  "ocApprovalSettled": "这项请求已经在别处处理或已过期。",
+  "ocApprovalElsewhere": "这项操作要在别处同意：{place}。这里只能拒绝。",
+  "@ocApprovalElsewhere": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "ocAccess": "权限",
+  "ocAdmin": "管理员权限",
+  "ocAdminNote": "开启后，从这台手机发起的对话拥有所有者权限，和网页控制台一样，可以修改 OpenClaw 的配置和插件、重启网关。网关要求确认的操作会在这里弹出审批。",
+  "ocAdminWaiting": "等待在网关上批准",
+  "ocAdminOpen": "打开网页批准这台设备",
+  "ocAdminRequest": "在「设备」页找到 Claw-Go，请求编号 {id}",
+  "ocAdminAsk": "申请管理员权限？",
+  "ocAdminAskBody": "批准后，拿到这台手机并能打开 Claw-Go 的人，也能修改你的 OpenClaw。随时可以在这里关闭。\n\n接下来需要在网页控制台的「设备」页批准一次。",
+  "ocAdminAskConfirm": "申请",
+  "@ocAdminRequest": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
 }

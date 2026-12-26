@@ -77,6 +77,8 @@ class GatewayClient {
   bool connected = false;
   Stream<Map<String, dynamic>> get events => _events.stream;
   Map<String, dynamic> hello = {};
+  /// Ask for `operator.admin` as well when connecting.
+  bool admin = false;
   static const scopes = [
     'operator.read',
     'operator.write',
@@ -104,6 +106,7 @@ class GatewayClient {
         !['localhost', '127.0.0.1', '::1'].contains(uri.host)) {
       throw ArgumentError('Remote Gateway connections require wss://');
     }
+    final scopes = [...GatewayClient.scopes, if (admin) 'operator.admin'];
     final challenge = Completer<Map<String, dynamic>>();
     _socket = await WebSocket.connect(
       uri.toString(),
@@ -171,7 +174,8 @@ class GatewayClient {
               },
               'role': 'operator',
               'scopes': scopes,
-              'caps': ['tool-events', 'chat-only-assistant-text'],
+              // `approvals`: the Gateway asks only clients that say they can answer.
+              'caps': ['tool-events', 'chat-only-assistant-text', 'approvals'],
               'auth': {'token': token},
               'device': await identity.sign(
                 c['nonce'] as String,

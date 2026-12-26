@@ -1,7 +1,7 @@
 /// Build-time app metadata. Release builds stamp both values with `--dart-define`.
 abstract final class AppInfo {
   static const sourceRevision = String.fromEnvironment('APP_SOURCE_REVISION', defaultValue: 'development');
-  static const version = String.fromEnvironment('CLAW_GO_VERSION', defaultValue: '0.2.3+50');
+  static const version = String.fromEnvironment('CLAW_GO_VERSION', defaultValue: '0.3.0+51');
   static const wordmark = 'Claw-Go';
   static const repoUrl = 'https://github.com/yukinsnow/Claw-Go';
 

@@ -151,6 +151,12 @@ class GatewayNoticeTracker {
   ClawNotice? consume(Map<String, dynamic> frame) {
     if (frame['payload'] is! Map) return null;
     final payload = frame['payload'] as Map;
+    if ('${frame['event']}'.endsWith('.approval.requested')) {
+      final request = payload['request'] is Map ? payload['request'] as Map : const {};
+      final id = 'approval:${payload['id']}';
+      if (payload['id'] is! String || !_remember(id)) return null;
+      return ClawNotice(id: id, session: '${request['sessionKey'] ?? ''}', failed: false, attention: true);
+    }
     if (frame['event'] == 'heartbeat') {
       if (payload['status'] != 'sent' || payload['silent'] == true || payload['ts'] is! num) return null;
       final id = 'heartbeat:${payload['ts']}';
