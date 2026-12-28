@@ -210,6 +210,12 @@ class L10nEn extends L10n {
   String get chatSending => 'Sending';
 
   @override
+  String get chatQueued => 'Queued';
+
+  @override
+  String get chatUndelivered => 'Not processed';
+
+  @override
   String chatAttachmentLimit(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

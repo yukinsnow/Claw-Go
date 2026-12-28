@@ -114,6 +114,8 @@
   "chatChats": "对话列表",
   "chatViewChatDetails": "查看对话详情",
   "chatSending": "发送中",
+  "chatQueued": "排队中",
+  "chatUndelivered": "未处理",
   "chatAttachmentLimit": "每条消息最多 {count} 个附件",
   "@chatAttachmentLimit": {
     "placeholders": {

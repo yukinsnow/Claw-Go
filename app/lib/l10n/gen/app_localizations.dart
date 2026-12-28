@@ -380,6 +380,18 @@ abstract class L10n {
   /// **'发送中'**
   String get chatSending;
 
+  /// No description provided for @chatQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'排队中'**
+  String get chatQueued;
+
+  /// No description provided for @chatUndelivered.
+  ///
+  /// In zh, this message translates to:
+  /// **'未处理'**
+  String get chatUndelivered;
+
   /// No description provided for @chatAttachmentLimit.
   ///
   /// In zh, this message translates to:

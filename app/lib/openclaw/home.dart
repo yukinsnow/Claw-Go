@@ -865,8 +865,13 @@ class ClawHomeState extends ConsumerState<ClawHome> with WidgetsBindingObserver 
               text: text,
               attachments: pictures,
               // Optimistic echo: marked until the Gateway transcript has the row.
-              pendingLabel: message['_pending'] == true ? context.l10n.chatSending : null,
-              pendingIcon: AppIcons.queued,
+              pendingLabel: switch (message['_pending']) {
+                'sending' => context.l10n.chatSending,
+                'queued' => context.l10n.chatQueued,
+                'undelivered' => context.l10n.chatUndelivered,
+                _ => null,
+              },
+              pendingIcon: message['_pending'] == 'undelivered' ? AppIcons.error : AppIcons.queued,
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,

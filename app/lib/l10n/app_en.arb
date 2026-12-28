@@ -48,6 +48,8 @@
   "chatChats": "Chats",
   "chatViewChatDetails": "View chat details",
   "chatSending": "Sending",
+  "chatQueued": "Queued",
+  "chatUndelivered": "Not processed",
   "chatAttachmentLimit": "{count, plural, =1{Up to 1 attachment per message} other{Up to {count} attachments per message}}",
   "chatGoToSettings": "Open settings",
   "chatConnectToSend": "Connect to a Gateway to send",

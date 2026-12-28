@@ -172,6 +172,12 @@ class L10nZh extends L10n {
   String get chatSending => '发送中';
 
   @override
+  String get chatQueued => '排队中';
+
+  @override
+  String get chatUndelivered => '未处理';
+
+  @override
   String chatAttachmentLimit(int count) {
     return '每条消息最多 $count 个附件';
   }

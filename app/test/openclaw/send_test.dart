@@ -50,6 +50,8 @@ class SlowGateway extends GatewayClient {
   final ids = <String>[];
   Map<String, dynamic>? sent;
   List<Map<String, dynamic>> rows = [];
+  List<Map<String, dynamic>> receipts = [];
+  List? queried;
   @override
   bool get connected => true;
   @override
@@ -65,7 +67,10 @@ class SlowGateway extends GatewayClient {
       if (reject) throw StateError('not admitted');
       return <String, dynamic>{};
     }
-    if (method == 'chat.history') return {'messages': rows};
+    if (method == 'chat.history') {
+      queried = params['inputRunIds'] as List?;
+      return {'messages': rows, if (queried != null) 'inputReceipts': receipts};
+    }
     if (method == 'sessions.create') return creation?.future ?? {'sessionKey': 'new'};
     if (method == 'sessions.list') return {'sessions': <dynamic>[]};
     return <String, dynamic>{};
@@ -967,5 +972,89 @@ void main() {
     await sending;
     expect(c.sessionKey, 'new');
     expect(c.visibleMessages.map(messageText), ['first']);
+  });
+
+  group('input receipts', () {
+    setUp(() {
+      gateway.hello = {
+        'features': {
+          'capabilities': ['chat-input-custody-v1'],
+        },
+      };
+      gateway.admission.complete({});
+    });
+    String? pending() => c.visibleMessages.where((m) => m['_pending'] != null).firstOrNull?['_pending'] as String?;
+
+    test('a queued prompt settles even when its row is older than the loaded page', () async {
+      await c.send('20 seconds is enough');
+      final id = gateway.ids.single;
+      gateway.receipts = [
+        {'runId': id, 'state': 'pending', 'queued': true},
+      ];
+      await c.history();
+      expect(gateway.queried, [id]);
+      expect(pending(), 'queued');
+      expect(c.awaitingReply, isTrue);
+      // It ran while this device was away; only a newer message is in the page.
+      gateway.rows = [
+        {'role': 'user', 'content': 'go on', 'idempotencyKey': 'other:user'},
+      ];
+      gateway.receipts = [
+        {'runId': id, 'state': 'consumed', 'consumedByEventId': 'e1'},
+      ];
+      await c.history();
+      expect(c.visibleMessages.map(messageText), ['go on']);
+      expect(c.awaitingReply, isFalse, reason: 'the end event was missed as well');
+      await c.history();
+      expect(gateway.queried, isNull);
+    });
+
+    test('a cancelled prompt says so, keeps its place and stops the reply dots', () async {
+      await c.send('lost');
+      final now = DateTime.now().millisecondsSinceEpoch;
+      gateway.rows = [
+        {'role': 'user', 'content': 'before', 'timestamp': now - 60000},
+        {'role': 'user', 'content': 'after', 'timestamp': now + 60000},
+      ];
+      gateway.receipts = [
+        {'runId': gateway.ids.single, 'state': 'pending', 'cancelled': true},
+      ];
+      await c.history();
+      expect(c.visibleMessages.map(messageText), ['before', 'lost', 'after']);
+      expect(pending(), 'undelivered');
+      expect(c.awaitingReply, isFalse);
+    });
+
+    test('a missing receipt proves nothing, and older Gateways are not asked', () async {
+      await c.send('hello');
+      await c.history();
+      expect(pending(), 'sending');
+      gateway.hello = {};
+      await c.history();
+      expect(gateway.queried, isNull);
+      expect(pending(), 'sending');
+    });
+
+    testWidgets('queued and unprocessed prompts are labelled', (tester) async {
+      final ui = UiController(gateway)..sessionKey = 'a';
+      await tester.pumpWidget(home(ui, buildLightTheme()));
+      gateway.admission = Completer<dynamic>()..complete({});
+      unawaited(ui.send('hello'));
+      await tester.pump();
+      for (final (receipt, label) in [
+        ({'queued': true}, '排队中'),
+        ({'cancelled': true}, '未处理'),
+      ]) {
+        gateway.receipts = [
+          {'runId': gateway.ids.single, 'state': 'pending', ...receipt},
+        ];
+        unawaited(ui.history());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.text(label), findsOneWidget);
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
   });
 }

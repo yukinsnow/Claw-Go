@@ -468,11 +468,19 @@ class ClawController extends ChangeNotifier {
   bool _visiblePrompt(_OutgoingPrompt prompt) =>
       prompt.sessionKey == sessionKey && (sessionKey.isNotEmpty || prompt.selection == _selection);
 
-  List<Map<String, dynamic>> get visibleMessages => [
-    ...messages,
-    for (final prompt in _outgoing)
-      if (_visiblePrompt(prompt)) {...prompt.message, '_pending': true},
-  ];
+  List<Map<String, dynamic>> get visibleMessages {
+    final rows = [...messages];
+    for (final prompt in _outgoing.where(_visiblePrompt)) {
+      final echo = {...prompt.message, '_pending': prompt.state.name};
+      // Waiting prompts run after everything above them. One the Gateway will
+      // never run stays where it was sent instead of trailing newer messages.
+      final at = prompt.state == PromptState.undelivered
+          ? rows.indexWhere((m) => m['timestamp'] is num && (m['timestamp'] as num) > prompt.sentAt)
+          : -1;
+      at < 0 ? rows.add(echo) : rows.insert(at, echo);
+    }
+    return rows;
+  }
 
   /// Sessions with a submitted prompt whose run has not produced a terminal
   /// chat event yet. Covers the gap before the Gateway reports activity.
@@ -484,7 +492,10 @@ class ClawController extends ChangeNotifier {
     if (!connected || live.isNotEmpty || sessionKey.isEmpty && _outgoing.isEmpty) return false;
     // Dots only announce that work started; real process replaces them.
     if (steps.any((s) => !_finishedRuns.contains(s.runId))) return false;
-    if (_awaiting.contains(sessionKey) || _outgoing.any(_visiblePrompt)) return true;
+    if (_awaiting.contains(sessionKey) ||
+        _outgoing.any((p) => _visiblePrompt(p) && p.state != PromptState.undelivered)) {
+      return true;
+    }
     final session = sessions.where((s) => s['key'] == sessionKey).firstOrNull;
     return session != null && isSessionRunning(session);
   }
@@ -535,6 +546,30 @@ class ClawController extends ChangeNotifier {
       }
     }
     _reconcileOutgoing();
+  }
+
+  /// Settles echoes by the Gateway's own record of each input. A queued prompt
+  /// can run long after it was sent, and its row may be older than the loaded
+  /// page by the time this device looks again, so rows alone cannot settle it.
+  void _applyReceipts(List receipts) {
+    var settled = false;
+    for (final receipt in receipts.whereType<Map>()) {
+      final prompt = _outgoing.where((p) => p.id == receipt['runId']).firstOrNull;
+      if (receipt['state'] == 'consumed') {
+        _outgoing.remove(prompt);
+        settled = true;
+      } else if (receipt['cancelled'] == true) {
+        prompt?.state = PromptState.undelivered;
+        settled = true;
+      } else {
+        prompt?.state = receipt['queued'] == true ? PromptState.queued : PromptState.sending;
+      }
+    }
+    // From here the session's own activity says whether a reply is coming; its
+    // end event may have been missed too.
+    if (settled && !_outgoing.any((p) => _visiblePrompt(p) && p.state != PromptState.undelivered)) {
+      _awaiting.remove(sessionKey);
+    }
   }
 
   void _reconcileOutgoing() {
@@ -1110,9 +1145,19 @@ class ClawController extends ChangeNotifier {
     final key = sessionKey, selection = _selection;
     final request = ++_historyRequest;
     if (key.isEmpty || !connected) return;
-    final result = await client.request('chat.history', {'sessionKey': key, 'limit': 150}) as Map;
+    final capabilities = (client.hello['features'] as Map?)?['capabilities'];
+    final waiting = capabilities is List && capabilities.contains('chat-input-custody-v1')
+        ? _outgoing.where((p) => p.sessionKey == key).map((p) => p.id).take(50).toList()
+        : const <String>[];
+    final result = await client.request('chat.history', {
+      'sessionKey': key,
+      'limit': 150,
+      if (waiting.isNotEmpty) 'inputRunIds': waiting,
+    }) as Map;
     if (selection != _selection || request != _historyRequest) return;
+    // Rows first: a matched row takes over the echo's local images.
     _replaceHistory(result['messages'] as List? ?? []);
+    _applyReceipts(result['inputReceipts'] as List? ?? const []);
     _rememberHistory();
     if (_finishedRuns.isNotEmpty) {
       steps.removeWhere((s) => _finishedRuns.contains(s.runId));
@@ -1282,6 +1327,13 @@ class ClawController extends ChangeNotifier {
           row.remove('activeRunIds');
         }
         if (p['phase'] == 'end' && !isSessionRunning(row)) _awaiting.remove(key);
+        // The Gateway queued, took or dropped an input: ask what became of ours.
+        final reason = '${p['reason'] ?? ''}';
+        if (key == sessionKey &&
+            (reason == 'send' || reason.startsWith('agent.input.')) &&
+            _outgoing.any(_visiblePrompt)) {
+          unawaited(guard(history));
+        }
         _attention(row, previous, terminal: p['phase'] == 'end');
         if (snapshot is! Map &&
             ![
@@ -1390,7 +1442,12 @@ class _OutgoingPrompt {
   final String id;
   final Map<String, dynamic> message;
   final int previousMatches;
+  final int sentAt = DateTime.now().millisecondsSinceEpoch;
+  PromptState state = PromptState.sending;
 }
+
+/// Where a prompt this device sent stands until its transcript row is loaded.
+enum PromptState { sending, queued, undelivered }
 
 enum LiveStepKind { thinking, tool }
 
