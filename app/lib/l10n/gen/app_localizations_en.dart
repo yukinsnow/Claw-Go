@@ -728,10 +728,10 @@ class L10nEn extends L10n {
   String get ocNotifications => 'Notifications';
 
   @override
-  String get ocNotificationDone => 'Task completed. Tap to open the conversation.';
+  String get ocNotificationDone => 'Completed';
 
   @override
-  String get ocNotificationFailed => 'Task failed or stopped. Tap to review.';
+  String get ocNotificationFailed => 'Failed. Tap to review.';
 
   @override
   String get ocNotificationAttention => 'New alert: your approval or answer is needed.';
@@ -742,7 +742,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocNotificationPrivacy =>
-      'Completion, failure and attention alerts. No conversation content, host addresses or credentials on the lock screen.';
+      'Completion, failure and approval alerts. They show the chat’s name, on the lock screen too, but no conversation content, host addresses or credentials.';
 
   @override
   String get ocNotificationPermission => 'Open system notification settings';
@@ -1892,4 +1892,7 @@ class L10nEn extends L10n {
 
   @override
   String get ocAdminAskConfirm => 'Ask';
+
+  @override
+  String get ocNotificationApproval => 'Needs your approval';
 }

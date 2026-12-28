@@ -379,11 +379,11 @@
     }
   },
   "ocNotifications": "系统通知",
-  "ocNotificationDone": "任务已完成，点击查看会话。",
-  "ocNotificationFailed": "任务失败或已停止，点击查看。",
+  "ocNotificationDone": "已完成",
+  "ocNotificationFailed": "失败，点击查看",
   "ocNotificationAttention": "收到新提醒，需要你确认或回答。",
   "ocNotificationLimit": "仅对设备实际收到的事件发通知。系统挂起或关闭 App 后无法保证实时接收；没有接入远程推送。",
-  "ocNotificationPrivacy": "任务完成、失败及待确认提醒；锁屏不显示对话内容、主机地址或凭据。",
+  "ocNotificationPrivacy": "任务完成、失败及待审批提醒。会显示会话名称，锁屏上也能看到；不显示对话内容、主机地址或凭据。",
   "ocNotificationPermission": "打开系统通知设置",
   "ocNotificationPermissionHint": "请在系统设置中允许 Claw-Go 通知。横幅与声音仍受勿扰模式和系统设置控制。",
   "ocNotificationTest": "发送测试通知",
@@ -983,5 +983,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ocNotificationApproval": "需要你审批"
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/l10n.dart';
 import 'controller.dart';
 import 'host_catalog.dart';
 import 'notifications.dart';
@@ -90,6 +91,7 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
           unawaited(
             _post(
               notice,
+              c,
               ClawNotificationTarget(backend: 'openclaw', host: entry.key, session: notice.session),
               current: () =>
                   identical(widget.catalog.controllers[entry.key], c) &&
@@ -106,14 +108,19 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
     _live();
   }
 
-  Future<void> _post(ClawNotice notice, ClawNotificationTarget target, {required bool Function() current}) async {
+  Future<void> _post(
+    ClawNotice notice,
+    ClawController c,
+    ClawNotificationTarget target, {
+    required bool Function() current,
+  }) async {
     if (!mounted || !current() || !ref.read(clawNotificationsEnabledProvider)) return;
     // Settings can be disabled while permission checks are in flight.
     final status = await _bridge.status();
     if (!mounted || !current() || !ref.read(clawNotificationsEnabledProvider) || status['enabled'] != true) return;
     await _bridge.show(
       id: jsonEncode([target.backend, target.host, notice.id]),
-      title: 'Claw-Go',
+      title: noticeTitle(c, notice.session),
       body: notice.body,
       target: target,
       stillCurrent: () => mounted && current() && ref.read(clawNotificationsEnabledProvider),
@@ -137,6 +144,19 @@ class _ClawNotificationHostState extends ConsumerState<ClawNotificationHost> wit
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// The chat a notification is about, by name. Every agent has a main chat of the same name, so those
+/// name the agent too.
+String noticeTitle(ClawController c, String session) {
+  if (session.isEmpty) return 'Claw-Go';
+  final row = c.sessions.where((s) => s['key'] == session).firstOrNull;
+  final name = (row == null ? null : ClawController.runningTitle(row)) ?? appL10n.ocUntitledChat;
+  final short = name.replaceAll(RegExp(r'\s+'), ' ').characters.take(48).toString();
+  if (c.agents.length < 2 || !(session.endsWith(':main') || row?['kind'] == 'main')) return short;
+  final id = ClawController.sessionAgentId({...?row, 'key': session});
+  final agent = c.agents.where((a) => a['id'] == id).firstOrNull?['name'];
+  return agent is String && agent.trim().isNotEmpty ? '${agent.trim()} · $short' : short;
 }
 
 Map<String, Object> taskSnapshot(Iterable<ClawController> hosts) {

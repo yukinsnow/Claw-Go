@@ -204,11 +204,11 @@
   "ocSelectMultipleImages": "Select multiple images",
   "ocAttachSelectedImages": "Attach selected images ({count})",
   "ocNotifications": "Notifications",
-  "ocNotificationDone": "Task completed. Tap to open the conversation.",
-  "ocNotificationFailed": "Task failed or stopped. Tap to review.",
+  "ocNotificationDone": "Completed",
+  "ocNotificationFailed": "Failed. Tap to review.",
   "ocNotificationAttention": "New alert: your approval or answer is needed.",
   "ocNotificationLimit": "Notifications require events to reach this device. Delivery is not guaranteed while the system suspends or closes the app; there is no remote push.",
-  "ocNotificationPrivacy": "Completion, failure and attention alerts. No conversation content, host addresses or credentials on the lock screen.",
+  "ocNotificationPrivacy": "Completion, failure and approval alerts. They show the chat’s name, on the lock screen too, but no conversation content, host addresses or credentials.",
   "ocNotificationPermission": "Open system notification settings",
   "ocNotificationPermissionHint": "Allow Claw-Go notifications in system settings. Banners and sounds remain subject to Do Not Disturb and system settings.",
   "ocNotificationTest": "Send test notification",
@@ -560,5 +560,6 @@
   "ocAdminRequest": "Find Claw-Go under Devices, request {id}",
   "ocAdminAsk": "Ask for administrator access?",
   "ocAdminAskBody": "Once approved, anyone who can open Claw-Go on this phone can change your OpenClaw too. You can turn it off here at any time.\n\nNext, approve it once under Devices in the web console.",
-  "ocAdminAskConfirm": "Ask"
+  "ocAdminAskConfirm": "Ask",
+  "ocNotificationApproval": "Needs your approval"
 }

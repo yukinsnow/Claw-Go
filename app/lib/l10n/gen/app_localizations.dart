@@ -1319,13 +1319,13 @@ abstract class L10n {
   /// No description provided for @ocNotificationDone.
   ///
   /// In zh, this message translates to:
-  /// **'任务已完成，点击查看会话。'**
+  /// **'已完成'**
   String get ocNotificationDone;
 
   /// No description provided for @ocNotificationFailed.
   ///
   /// In zh, this message translates to:
-  /// **'任务失败或已停止，点击查看。'**
+  /// **'失败，点击查看'**
   String get ocNotificationFailed;
 
   /// No description provided for @ocNotificationAttention.
@@ -1343,7 +1343,7 @@ abstract class L10n {
   /// No description provided for @ocNotificationPrivacy.
   ///
   /// In zh, this message translates to:
-  /// **'任务完成、失败及待确认提醒；锁屏不显示对话内容、主机地址或凭据。'**
+  /// **'任务完成、失败及待审批提醒。会显示会话名称，锁屏上也能看到；不显示对话内容、主机地址或凭据。'**
   String get ocNotificationPrivacy;
 
   /// No description provided for @ocNotificationPermission.
@@ -3457,6 +3457,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'申请'**
   String get ocAdminAskConfirm;
+
+  /// No description provided for @ocNotificationApproval.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要你审批'**
+  String get ocNotificationApproval;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

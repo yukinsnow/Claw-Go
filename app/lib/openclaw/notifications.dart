@@ -125,12 +125,21 @@ class ClawNotificationPrefs extends Notifier<bool> {
 
 final clawNotificationsEnabledProvider = NotifierProvider<ClawNotificationPrefs, bool>(ClawNotificationPrefs.new);
 
-/// No message bodies, host addresses, secrets or private titles go on the lock screen.
+/// Says how a chat ended; the notification's title names it. No message bodies, host addresses or
+/// secrets go on the lock screen.
 class ClawNotice {
-  const ClawNotice({required this.id, required this.session, required this.failed, this.attention = false});
+  const ClawNotice({
+    required this.id,
+    required this.session,
+    required this.failed,
+    this.attention = false,
+    this.approval = false,
+  });
   final String id, session;
-  final bool failed, attention;
-  String get body => attention
+  final bool failed, attention, approval;
+  String get body => approval
+      ? appL10n.ocNotificationApproval
+      : attention
       ? appL10n.ocNotificationAttention
       : failed
       ? appL10n.ocNotificationFailed
@@ -155,7 +164,7 @@ class GatewayNoticeTracker {
       final request = payload['request'] is Map ? payload['request'] as Map : const {};
       final id = 'approval:${payload['id']}';
       if (payload['id'] is! String || !_remember(id)) return null;
-      return ClawNotice(id: id, session: '${request['sessionKey'] ?? ''}', failed: false, attention: true);
+      return ClawNotice(id: id, session: '${request['sessionKey'] ?? ''}', failed: false, approval: true);
     }
     if (frame['event'] == 'heartbeat') {
       if (payload['status'] != 'sent' || payload['silent'] == true || payload['ts'] is! num) return null;

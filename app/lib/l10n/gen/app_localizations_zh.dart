@@ -668,10 +668,10 @@ class L10nZh extends L10n {
   String get ocNotifications => '系统通知';
 
   @override
-  String get ocNotificationDone => '任务已完成，点击查看会话。';
+  String get ocNotificationDone => '已完成';
 
   @override
-  String get ocNotificationFailed => '任务失败或已停止，点击查看。';
+  String get ocNotificationFailed => '失败，点击查看';
 
   @override
   String get ocNotificationAttention => '收到新提醒，需要你确认或回答。';
@@ -680,7 +680,7 @@ class L10nZh extends L10n {
   String get ocNotificationLimit => '仅对设备实际收到的事件发通知。系统挂起或关闭 App 后无法保证实时接收；没有接入远程推送。';
 
   @override
-  String get ocNotificationPrivacy => '任务完成、失败及待确认提醒；锁屏不显示对话内容、主机地址或凭据。';
+  String get ocNotificationPrivacy => '任务完成、失败及待审批提醒。会显示会话名称，锁屏上也能看到；不显示对话内容、主机地址或凭据。';
 
   @override
   String get ocNotificationPermission => '打开系统通知设置';
@@ -1805,4 +1805,7 @@ class L10nZh extends L10n {
 
   @override
   String get ocAdminAskConfirm => '申请';
+
+  @override
+  String get ocNotificationApproval => '需要你审批';
 }

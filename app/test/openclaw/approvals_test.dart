@@ -168,7 +168,7 @@ void main() {
     };
     final notice = tracker.consume(frame)!;
     expect(notice.session, 'a');
-    expect(notice.attention, isTrue);
+    expect(notice.approval, isTrue);
     expect(notice.body, isNot(contains('seamColor')));
     expect(tracker.consume(frame), isNull);
   });
